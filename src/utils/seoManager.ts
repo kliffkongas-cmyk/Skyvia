@@ -1,4 +1,5 @@
 import { FAQ_ITEMS, LangCode } from '../data/travelData';
+import { LEGAL_PAGES, LegalPageId } from '../data/legalPagesData';
 
 const SEO_TITLES: Record<LangCode, (country: string) => string> = {
   en: (country) => `Skyvia ${country} – Compare Flights, Hotels, Cars & eSIM`,
@@ -159,6 +160,106 @@ export function updateSeoForRoute(params: {
             text: item.a[language],
           },
         })),
+      },
+    ],
+  };
+
+  let ldScript = document.head.querySelector(
+    'script[data-seo-dynamic="true"]'
+  ) as HTMLScriptElement | null;
+  if (!ldScript) {
+    ldScript = document.createElement('script');
+    ldScript.type = 'application/ld+json';
+    ldScript.dataset.seoDynamic = 'true';
+    document.head.appendChild(ldScript);
+  }
+  ldScript.textContent = JSON.stringify(schemaData);
+}
+
+export function updateSeoForLegalPage(params: {
+  pageId: LegalPageId;
+  language: LangCode;
+  languageId: string;
+}) {
+  const { pageId, language, languageId } = params;
+  const page = LEGAL_PAGES[pageId];
+  const origin = window.location.origin;
+  const canonicalUrl = `${origin}/${pageId}`;
+  const ogImageUrl = `${origin}/og-cover.jpg`;
+  const logoUrl = `${origin}/icon-512.png`;
+  const title = page.seoTitle[language];
+  const description = page.seoDescription[language];
+
+  document.title = title;
+
+  upsertMeta('meta[name="description"]', { name: 'description', content: description });
+  upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
+  upsertMeta('meta[property="og:description"]', {
+    property: 'og:description',
+    content: description,
+  });
+  upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
+  upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
+  upsertMeta('meta[property="og:locale"]', {
+    property: 'og:locale',
+    content: OG_LOCALE_MAP[language],
+  });
+  upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
+  upsertMeta('meta[name="twitter:description"]', {
+    name: 'twitter:description',
+    content: description,
+  });
+  upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: ogImageUrl });
+
+  upsertLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
+
+  // Global trust/legal pages don't use country-specific hreflang sets
+  document.head
+    .querySelectorAll('link[rel="alternate"][data-seo-hreflang="true"]')
+    .forEach((node) => node.remove());
+
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Skyvia',
+        url: origin,
+        logo: {
+          '@type': 'ImageObject',
+          url: logoUrl,
+          width: 512,
+          height: 512,
+        },
+      },
+      {
+        '@type': page.schemaType,
+        name: page.title[language],
+        description,
+        url: canonicalUrl,
+        inLanguage: languageId,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'Skyvia',
+          url: origin,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Skyvia',
+            item: origin,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: page.navLabel[language],
+            item: canonicalUrl,
+          },
+        ],
       },
     ],
   };

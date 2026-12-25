@@ -37,7 +37,14 @@ import {
   syncUrlCountryPath,
 } from './utils/countryRouting';
 import { getDriveScriptUrl } from './utils/travelpayouts';
-import { updateSeoForRoute } from './utils/seoManager';
+import { updateSeoForLegalPage, updateSeoForRoute } from './utils/seoManager';
+import { LegalPageView } from './components/LegalPageView';
+import {
+  LEGAL_PAGES,
+  LEGAL_PAGE_IDS,
+  LegalPageId,
+  getLegalPageFromPath,
+} from './data/legalPagesData';
 
 export default function App() {
   const initialCountryCode =
@@ -70,7 +77,13 @@ export default function App() {
   const [sitesExpanded, setSitesExpanded] = useState(false);
   const [openFooterGroup, setOpenFooterGroup] = useState<string | null>(null);
   const [manualChoice, setManualChoice] = useState<boolean>(() => {
-    return getCountryFromPath(window.location.pathname) !== null;
+    return (
+      getCountryFromPath(window.location.pathname) !== null ||
+      getLegalPageFromPath(window.location.pathname) !== null
+    );
+  });
+  const [activeLegalPage, setActiveLegalPage] = useState<LegalPageId | null>(() => {
+    return getLegalPageFromPath(window.location.pathname);
   });
 
   const countryProfile = getCountryProfile(countryCode);
@@ -84,17 +97,34 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = activeWorldLang.id;
     document.documentElement.dir = dir;
-    updateSeoForRoute({
-      language,
-      languageId,
-      countryCode,
-      countryName: countryDisplayName,
-    });
-  }, [activeWorldLang.id, dir, language, languageId, countryCode, countryDisplayName]);
+    if (activeLegalPage) {
+      updateSeoForLegalPage({
+        pageId: activeLegalPage,
+        language,
+        languageId,
+      });
+    } else {
+      updateSeoForRoute({
+        language,
+        languageId,
+        countryCode,
+        countryName: countryDisplayName,
+      });
+    }
+  }, [
+    activeLegalPage,
+    activeWorldLang.id,
+    dir,
+    language,
+    languageId,
+    countryCode,
+    countryDisplayName,
+  ]);
 
   useEffect(() => {
+    if (activeLegalPage) return;
     syncUrlCountryPath(countryCode, 'replace');
-  }, [countryCode]);
+  }, [activeLegalPage, countryCode]);
 
   // Inject Travelpayouts Drive script only when configured via VITE_TRAVELPAYOUTS_DRIVE_SCRIPT_URL
   useEffect(() => {
@@ -138,6 +168,15 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
+      const legalMatch = getLegalPageFromPath(window.location.pathname);
+      if (legalMatch) {
+        setActiveLegalPage(legalMatch);
+        setManualChoice(true);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      setActiveLegalPage(null);
       const pathCode = getCountryFromPath(window.location.pathname);
       if (!pathCode) return;
       const worldMatch = getWorldCountry(pathCode);
@@ -188,18 +227,55 @@ export default function App() {
     if (countryChanged && !originTouchedRef.current) {
       setOrigin(worldMatch?.defaultAirport ?? nextProfile.defaultOrigin);
     }
-    syncUrlCountryPath(nextProfile.code, 'push');
+    if (!activeLegalPage) {
+      syncUrlCountryPath(nextProfile.code, 'push');
+    }
+  };
+
+  const openLegalPage = (pageId: LegalPageId) => {
+    setActiveLegalPage(pageId);
+    setManualChoice(true);
+    try {
+      window.history.pushState({ legalPage: pageId }, '', `/${pageId}`);
+    } catch {
+      // Ignore History API restrictions in sandboxed iframes
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateHome = (scrollTargetId?: string, tab?: ServiceTab) => {
+    const wasOnLegal = activeLegalPage !== null;
+    if (tab) setActiveTab(tab);
+    setActiveLegalPage(null);
+    syncUrlCountryPath(countryProfile.code, wasOnLegal ? 'push' : 'replace');
+
+    const doScroll = () => {
+      if (scrollTargetId) {
+        const el = document.getElementById(scrollTargetId);
+        if (el) {
+          el.scrollIntoView({
+            behavior: 'smooth',
+            block: scrollTargetId === 'search-desk' ? 'center' : 'start',
+          });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    if (wasOnLegal) {
+      window.setTimeout(doScroll, 60);
+    } else {
+      doScroll();
+    }
   };
 
   const jumpToService = (tab: ServiceTab) => {
-    setActiveTab(tab);
-    const el = document.getElementById('search-desk');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    navigateHome('search-desk', tab);
   };
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigateHome(id);
   };
 
   const handleSelectDestination = (destCity: string, destCode: string) => {
@@ -227,7 +303,7 @@ export default function App() {
               href={`/${countryProfile.code}`}
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                navigateHome();
               }}
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded-lg"
             >
@@ -277,25 +353,39 @@ export default function App() {
           </div>
         </header>
 
-        <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-6 pb-10 sm:pb-12">
-          <SearchDesk
-            activeTab={activeTab}
-            language={language}
-            originValue={origin}
-            destinationPrefill={destination}
-            onChangeTab={setActiveTab}
-            onOriginChange={(value) => {
-              setOriginTouched(true);
-              setOrigin(value);
-            }}
-            onDestinationChange={setDestination}
-            onSearch={setSearchResult}
-          />
-        </section>
+        {!activeLegalPage && (
+          <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-6 pb-10 sm:pb-12">
+            <SearchDesk
+              activeTab={activeTab}
+              language={language}
+              originValue={origin}
+              destinationPrefill={destination}
+              onChangeTab={setActiveTab}
+              onOriginChange={(value) => {
+                setOriginTouched(true);
+                setOrigin(value);
+              }}
+              onDestinationChange={setDestination}
+              onSearch={setSearchResult}
+            />
+          </section>
+        )}
       </div>
 
       {/* Main White Body Canvas */}
-      <main id="top" className="flex-1 bg-white">
+      {activeLegalPage ? (
+        <main className="flex-1 bg-white">
+          <LegalPageView
+            pageId={activeLegalPage}
+            language={language}
+            dir={dir}
+            countryCode={countryProfile.code}
+            onNavigateLegal={openLegalPage}
+            onBackHome={() => navigateHome()}
+          />
+        </main>
+      ) : (
+        <main id="top" className="flex-1 bg-white">
         {/* 4 Dark Navy Quick-Action Service Tiles (matches reference rhythm) */}
         <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-10 pb-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -542,6 +632,7 @@ export default function App() {
           </div>
         </section>
       </main>
+      )}
 
       {/* Deep Midnight Navy Footer */}
       <footer id="partners" className="bg-[#05203C] text-slate-200 pt-12 pb-10">
@@ -614,28 +705,26 @@ export default function App() {
               </li>
             </ul>
 
-            {/* Policies & Support */}
+            {/* Policies, About, Contact & Support */}
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('faq')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.navFaq}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('destinations')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.navDestinations}
-                </button>
-              </li>
-              <li className="text-slate-300">{t.footerPrivacy}</li>
-              <li className="text-slate-300">{t.footerTerms}</li>
+              {LEGAL_PAGE_IDS.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`/${id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openLegalPage(id);
+                    }}
+                    className={`transition-colors ${
+                      activeLegalPage === id
+                        ? 'text-white font-semibold underline underline-offset-4'
+                        : 'text-slate-200 hover:text-white'
+                    }`}
+                  >
+                    {LEGAL_PAGES[id].navLabel[language]}
+                  </a>
+                </li>
+              ))}
             </ul>
 
             {/* Compact Expandable Footer Groups */}
@@ -684,7 +773,19 @@ export default function App() {
           </div>
 
           <div className="pt-6 border-t border-white/10 text-center space-y-1.5 text-xs text-slate-400">
-            <p className="max-w-2xl mx-auto">{t.footerDisclosure}</p>
+            <p className="max-w-2xl mx-auto">
+              {t.footerDisclosure}{' '}
+              <a
+                href="/affiliate-disclosure"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegalPage('affiliate-disclosure');
+                }}
+                className="underline underline-offset-2 text-slate-300 hover:text-white transition-colors"
+              >
+                {LEGAL_PAGES['affiliate-disclosure'].navLabel[language]}
+              </a>
+            </p>
             <p>© Skyvia 2026</p>
           </div>
         </div>
