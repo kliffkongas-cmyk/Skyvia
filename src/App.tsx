@@ -37,6 +37,7 @@ import {
   syncUrlCountryPath,
 } from './utils/countryRouting';
 import { getDriveScriptUrl } from './utils/travelpayouts';
+import { updateSeoForRoute } from './utils/seoManager';
 
 export default function App() {
   const initialCountryCode =
@@ -83,7 +84,13 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = activeWorldLang.id;
     document.documentElement.dir = dir;
-  }, [activeWorldLang.id, dir]);
+    updateSeoForRoute({
+      language,
+      languageId,
+      countryCode,
+      countryName: countryDisplayName,
+    });
+  }, [activeWorldLang.id, dir, language, languageId, countryCode, countryDisplayName]);
 
   useEffect(() => {
     syncUrlCountryPath(countryCode, 'replace');
