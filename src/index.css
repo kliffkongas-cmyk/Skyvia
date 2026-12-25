@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'DM Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Manrope', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* First-visit subtle attention animation on the language selector ONLY.
+   Removed permanently in React state the moment the user clicks the switcher. */
+@keyframes langBeaconRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18, 1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18, 1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes langGlobeTilt {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-14deg) scale(1.06);
+  }
+  40% {
+    transform: rotate(12deg) scale(1.06);
+  }
+  58% {
+    transform: rotate(-6deg) scale(1.02);
+  }
+  72% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes langButtonNudge {
+  0%, 82%, 100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-2px);
+  }
+  94% {
+    transform: translateY(0);
+  }
+}
+
+.lang-invite-ring {
+  animation: langBeaconRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lang-invite-globe {
+  animation: langGlobeTilt 2.6s ease-in-out infinite;
+}
+
+.lang-invite-button {
+  animation: langButtonNudge 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-invite-ring,
+  .lang-invite-globe,
+  .lang-invite-button {
+    animation: none;
+  }
+}
