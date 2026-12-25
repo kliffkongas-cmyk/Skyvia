@@ -15,8 +15,6 @@ export const LEGAL_PAGE_IDS: LegalPageId[] = [
   'affiliate-disclosure',
 ];
 
-export const CONTACT_EMAIL = 'baghianaya@gmail.com';
-
 export function getLegalPageFromPath(pathname: string): LegalPageId | null {
   const cleaned = pathname.replace(/\/+$/, '').replace(/^\/+/, '').toLowerCase();
   if (LEGAL_PAGE_IDS.includes(cleaned as LegalPageId)) {
@@ -281,12 +279,12 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
       fi: 'Ota yhteyttä Skyvian tiimiin yleisissä kysymyksissä, palautteessa tai kumppanuusasioissa.',
     },
     lead: {
-      en: 'Have a question about our travel guides, spotted an issue on the site, or want to discuss a travel partnership? Send us an email directly.',
-      ar: 'عندك سؤال حول الموقع أو دلائل السفر، لقيتي شي مشكل تقني، ولا بغيتي تواصل بخصوص شراكة؟ صيفط لينا إيميل مباشرة.',
-      fr: 'Une question sur nos guides, un problème technique ou une proposition de partenariat ? Écrivez-nous directement.',
-      es: '¿Tienes una pregunta, detectaste un error o quieres proponer una colaboración? Escríbenos directamente.',
-      de: 'Hast du eine Frage zu unseren Ratgebern, einen Fehler entdeckt oder eine Kooperationsanfrage? Schreib uns direkt.',
-      fi: 'Onko sinulla kysyttävää oppaistamme, palautetta sivustosta tai kumppanuusidea? Lähetä meille sähköpostia.',
+      en: 'Have a question about our travel guides, spotted an issue on the site, or want to discuss a travel partnership? Send us a message using the form below.',
+      ar: 'عندك سؤال حول الموقع أو دلائل السفر، لقيتي شي مشكل تقني، ولا بغيتي تواصل بخصوص شراكة؟ صيفط لينا رسالة عبر النموذج لتحت.',
+      fr: 'Une question sur nos guides, un problème technique ou une proposition de partenariat ? Envoyez-nous un message via le formulaire ci-dessous.',
+      es: '¿Tienes una pregunta, detectaste un error o quieres proponer una colaboración? Envíanos un mensaje con el formulario de abajo.',
+      de: 'Hast du eine Frage zu unseren Ratgebern, einen Fehler entdeckt oder eine Kooperationsanfrage? Schreib uns über das Formular unten.',
+      fi: 'Onko sinulla kysyttävää oppaistamme, palautetta sivustosta tai kumppanuusidea? Lähetä viesti alla olevalla lomakkeella.',
     },
     sections: {
       en: [
@@ -404,7 +402,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
         {
           heading: '5. Your rights and contact',
           paragraphs: [
-            `If you have any questions about this Privacy Policy or want to request information regarding emails you have sent us, contact us at ${CONTACT_EMAIL}.`,
+            'If you have any questions about this Privacy Policy or want to request information regarding messages you have sent us, please reach out through our Contact page.',
           ],
         },
       ],
@@ -438,7 +436,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
         {
           heading: '5. التواصل بخصوص الخصوصية',
           paragraphs: [
-            `إيلا كان عندك أي سؤال حول هاد السياسة أو حول شي رسالة صيفطتيها لينا، تواصل معنا عبر الإيميل: ${CONTACT_EMAIL}.`,
+            'إيلا كان عندك أي سؤال حول هاد السياسة أو حول شي رسالة صيفطتيها لينا، تواصل معنا عبر صفحة اتصل بنا.',
           ],
         },
       ],
@@ -517,7 +515,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
         {
           heading: '5. Updates to these terms',
           paragraphs: [
-            `We may update these terms as Skyvia grows. Continued use of the website constitutes acceptance of the latest version. Questions? Reach us at ${CONTACT_EMAIL}.`,
+            'We may update these terms as Skyvia grows. Continued use of the website constitutes acceptance of the latest version. Questions? Reach us anytime through our Contact page.',
           ],
         },
       ],
@@ -549,7 +547,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
         {
           heading: '5. تحديث الشروط',
           paragraphs: [
-            `ممكن نحدّثو هاد الشروط مع تطور الموقع، واستمرارك فاستخدامه كيعني موافقتك على آخر نسخة. لأي سؤال: ${CONTACT_EMAIL}.`,
+            'ممكن نحدّثو هاد الشروط مع تطور الموقع، واستمرارك فاستخدامه كيعني موافقتك على آخر نسخة. لأي سؤال تواصل معنا عبر صفحة اتصل بنا.',
           ],
         },
       ],
@@ -623,7 +621,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
         {
           heading: 'Questions about our partnerships',
           paragraphs: [
-            `If you have any questions regarding our affiliate disclosures or partner listings, please write to ${CONTACT_EMAIL}.`,
+            'If you have any questions regarding our affiliate disclosures or partner listings, please reach out through our Contact page.',
           ],
         },
       ],
@@ -650,7 +648,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPageContent> = {
         {
           heading: 'للاستفسار',
           paragraphs: [
-            `إيلا كان عندك أي سؤال حول إفصاح الشراكات، تواصل معنا عبر: ${CONTACT_EMAIL}.`,
+            'إيلا كان عندك أي سؤال حول إفصاح الشراكات، تواصل معنا عبر صفحة اتصل بنا.',
           ],
         },
       ],

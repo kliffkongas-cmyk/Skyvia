@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail, Send } from 'lucide-react';
+import { CheckCircle2, Send } from 'lucide-react';
 import { LangCode } from '../data/travelData';
-import { CONTACT_EMAIL } from '../data/legalPagesData';
+
+const DEFAULT_FORM_ENDPOINT = 'https://formsubmit.co/ajax/baghianaya@gmail.com';
 
 interface ContactFormProps {
   language: LangCode;
@@ -27,8 +28,6 @@ const FORM_COPY: Record<
     successBody: string;
     sendAnother: string;
     fallbackError: string;
-    previewNotice: string;
-    openMailWithMessage: string;
   }
 > = {
   en: {
@@ -53,9 +52,7 @@ const FORM_COPY: Record<
     successTitle: 'Message sent successfully',
     successBody: 'Thanks for reaching out. We have received your message and will reply by email.',
     sendAnother: 'Send another message',
-    fallbackError: 'Could not submit the form right now. You can send your message directly via email below.',
-    previewNotice: 'Live form delivery activates automatically on skyyvia.netlify.app. Use the email button below to send right now.',
-    openMailWithMessage: 'Send via email app',
+    fallbackError: 'Could not send your message right now. Please try again in a moment.',
   },
   ar: {
     heading: 'صيفط لينا رسالة',
@@ -79,9 +76,7 @@ const FORM_COPY: Record<
     successTitle: 'وصلاتنا رسالتك بنجاح',
     successBody: 'شكراً على تواصلك معنا. غادي نجاوبوك فالبريد الإلكتروني ديالك فأقرب وقت.',
     sendAnother: 'إرسال رسالة أخرى',
-    fallbackError: 'تعذر إرسال النموذج دابا. تقدر تصيفط رسالتك مباشرة عبر الإيميل لتحت.',
-    previewNotice: 'هاد النموذج كيشتاغل مباشرة على skyyvia.netlify.app. دابا تقدر تكمل الإرسال مباشرة عبر تطبيق الإيميل.',
-    openMailWithMessage: 'إرسال عبر الإيميل',
+    fallbackError: 'تعذر إرسال الرسالة دابا. حاول مرة أخرى بعد قليل.',
   },
   fr: {
     heading: 'Envoyez-nous un message',
@@ -105,9 +100,7 @@ const FORM_COPY: Record<
     successTitle: 'Message envoyé',
     successBody: 'Merci pour votre message. Nous vous répondrons par e-mail rapidement.',
     sendAnother: 'Envoyer un autre message',
-    fallbackError: 'Envoi impossible pour le moment. Utilisez le bouton e-mail ci-dessous.',
-    previewNotice: 'L’envoi automatique est actif sur skyyvia.netlify.app. Utilisez le bouton e-mail ci-dessous pour envoyer maintenant.',
-    openMailWithMessage: 'Envoyer par e-mail',
+    fallbackError: 'Impossible d’envoyer le message pour le moment. Veuillez réessayer.',
   },
   es: {
     heading: 'Envíanos un mensaje',
@@ -131,9 +124,7 @@ const FORM_COPY: Record<
     successTitle: 'Mensaje enviado',
     successBody: 'Gracias por escribirnos. Te responderemos por correo pronto.',
     sendAnother: 'Enviar otro mensaje',
-    fallbackError: 'No se pudo enviar ahora. Puedes usar el botón de correo de abajo.',
-    previewNotice: 'El envío directo se activa en skyyvia.netlify.app. Usa el botón de correo para enviarlo ahora.',
-    openMailWithMessage: 'Enviar por correo',
+    fallbackError: 'No se pudo enviar el mensaje ahora. Inténtalo de nuevo en un momento.',
   },
   de: {
     heading: 'Nachricht senden',
@@ -157,9 +148,7 @@ const FORM_COPY: Record<
     successTitle: 'Nachricht gesendet',
     successBody: 'Vielen Dank! Wir melden uns zeitnah per E-Mail zurück.',
     sendAnother: 'Weitere Nachricht senden',
-    fallbackError: 'Senden derzeit nicht möglich. Nutze den E-Mail-Button unten.',
-    previewNotice: 'Der Live-Versand läuft auf skyyvia.netlify.app. Nutze unten den E-Mail-Button.',
-    openMailWithMessage: 'Per E-Mail senden',
+    fallbackError: 'Senden derzeit nicht möglich. Bitte versuche es gleich erneut.',
   },
   fi: {
     heading: 'Lähetä meille viesti',
@@ -183,20 +172,9 @@ const FORM_COPY: Record<
     successTitle: 'Viesti lähetetty',
     successBody: 'Kiitos yhteydenotosta! Vastaamme sinulle sähköpostitse.',
     sendAnother: 'Lähetä uusi viesti',
-    fallbackError: 'Lähetys epäonnistui. Voit lähettää viestin suoraan sähköpostilla alta.',
-    previewNotice: 'Lomakkeen toimitus toimii osoitteessa skyyvia.netlify.app. Voit lähettää sähköpostilla alta.',
-    openMailWithMessage: 'Lähetä sähköpostilla',
+    fallbackError: 'Viestin lähetys epäonnistui. Yritä hetken kuluttua uudelleen.',
   },
 };
-
-function isLocalOrPreviewHost(): boolean {
-  const host = window.location.hostname.toLowerCase();
-  return (
-    host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host.endsWith('.run.app')
-  );
-}
 
 export function ContactForm({ language }: ContactFormProps) {
   const copy = FORM_COPY[language];
@@ -207,12 +185,6 @@ export function ContactForm({ language }: ContactFormProps) {
   const [botField, setBotField] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errorText, setErrorText] = useState<string | null>(null);
-
-  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `[Skyvia] ${subject}${name ? ` — ${name}` : ''}`
-  )}&body=${encodeURIComponent(
-    `${message}\n\n---\nFrom: ${name || '-'}\nEmail: ${email || '-'}`
-  )}`;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -233,31 +205,42 @@ export function ContactForm({ language }: ContactFormProps) {
       return;
     }
 
-    if (isLocalOrPreviewHost()) {
-      setStatus('error');
-      setErrorText(copy.previewNotice);
-      return;
-    }
+    const endpoint =
+      (import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined)?.trim() ||
+      DEFAULT_FORM_ENDPOINT;
 
     setStatus('sending');
     try {
-      const body = new URLSearchParams({
-        'form-name': 'contact',
-        'bot-field': botField,
-        name: trimmedName,
-        email: trimmedEmail,
-        subject,
-        message: trimmedMessage,
-      }).toString();
-
-      const res = await fetch('/', {
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          _replyto: trimmedEmail,
+          _subject: `[Skyvia] ${subject} — ${trimmedName}`,
+          topic: subject,
+          message: trimmedMessage,
+          _honey: botField,
+          _template: 'table',
+        }),
       });
 
-      if (!res.ok) {
-        throw new Error('Form submission failed');
+      const data = (await res.json().catch(() => null)) as
+        | { success?: string | boolean; message?: string }
+        | null;
+
+      if (data?.message && /activat/i.test(data.message)) {
+        setStatus('error');
+        setErrorText(data.message);
+        return;
+      }
+
+      if (!res.ok || (data && (data.success === false || data.success === 'false'))) {
+        throw new Error(data?.message || 'Form submission failed');
       }
 
       setStatus('sent');
@@ -297,21 +280,16 @@ export function ContactForm({ language }: ContactFormProps) {
 
   return (
     <form
-      name="contact"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
       noValidate
       className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 space-y-5 shadow-xs"
     >
-      <input type="hidden" name="form-name" value="contact" />
       <div className="hidden" aria-hidden="true">
         <label>
           Do not fill this out:
           <input
             type="text"
-            name="bot-field"
+            name="_honey"
             value={botField}
             onChange={(e) => setBotField(e.target.value)}
             tabIndex={-1}
@@ -411,18 +389,9 @@ export function ContactForm({ language }: ContactFormProps) {
       {errorText && (
         <div
           role="alert"
-          className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
-          <span>{errorText}</span>
-          {status === 'error' && (
-            <a
-              href={mailtoHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0062E3] hover:underline whitespace-nowrap shrink-0"
-            >
-              <Mail className="w-4 h-4" />
-              <span>{copy.openMailWithMessage}</span>
-            </a>
-          )}
+          {errorText}
         </div>
       )}
 
