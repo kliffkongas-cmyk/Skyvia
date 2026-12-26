@@ -205,6 +205,7 @@ export function ContactForm({ language }: ContactFormProps) {
   const [message, setMessage] = useState('');
   const [botField, setBotField] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -231,6 +232,7 @@ export function ContactForm({ language }: ContactFormProps) {
       DEFAULT_FORM_ENDPOINT;
 
     setStatus('sending');
+    const startedAt = Date.now();
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -264,7 +266,14 @@ export function ContactForm({ language }: ContactFormProps) {
         throw new Error(data?.message || 'Form submission failed');
       }
 
+      // Ensure the visitor smoothly sees the sending feedback before confirmation
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < 1200) {
+        await new Promise((resolve) => window.setTimeout(resolve, 1200 - elapsed));
+      }
+
       setStatus('sent');
+      setShowSuccessModal(true);
       setName('');
       setEmail('');
       setMessage('');
@@ -276,28 +285,67 @@ export function ContactForm({ language }: ContactFormProps) {
 
   if (status === 'sent') {
     return (
-      <div className="contact-success-enter rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50/70 p-6 sm:p-8 space-y-5 shadow-xs">
-        <div className="flex items-start gap-4">
-          <div className="contact-check-pop w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 ring-4 ring-emerald-50">
-            <CheckCircle2 className="w-6 h-6" strokeWidth={2.2} />
+      <>
+        <div className="contact-success-enter rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50/70 p-6 sm:p-8 space-y-5 shadow-xs">
+          <div className="flex items-start gap-4">
+            <div className="contact-check-pop w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 ring-4 ring-emerald-50">
+              <CheckCircle2 className="w-6 h-6" strokeWidth={2.2} />
+            </div>
+            <div className="space-y-1.5">
+              <h2 className="font-display text-xl font-bold text-[#05203C]">
+                {copy.successTitle}
+              </h2>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                {copy.successBody}
+              </p>
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <h2 className="font-display text-xl font-bold text-[#05203C]">
-              {copy.successTitle}
-            </h2>
-            <p className="text-sm text-slate-700 leading-relaxed">
-              {copy.successBody}
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setShowSuccessModal(false);
+              setStatus('idle');
+            }}
+            className="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-sm font-semibold text-[#05203C] transition-colors cursor-pointer"
+          >
+            {copy.sendAnother}
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setStatus('idle')}
-          className="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-sm font-semibold text-[#05203C] transition-colors cursor-pointer"
-        >
-          {copy.sendAnother}
-        </button>
-      </div>
+
+        {showSuccessModal && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-live="polite"
+            onClick={() => setShowSuccessModal(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05203C]/65 backdrop-blur-sm"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="contact-success-enter w-full max-w-md rounded-2xl bg-white p-7 sm:p-8 shadow-2xl border border-emerald-200/80 text-center space-y-5"
+            >
+              <div className="contact-check-pop mx-auto w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center ring-8 ring-emerald-50">
+                <CheckCircle2 className="w-8 h-8" strokeWidth={2.2} />
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-display text-2xl font-extrabold text-[#05203C] tracking-[-0.02em]">
+                  {copy.successTitle}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {copy.successBody}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSuccessModal(false)}
+                className="px-6 py-2.5 rounded-lg bg-[#05203C] hover:bg-[#0B2E52] text-white text-sm font-bold transition-colors cursor-pointer"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        )}
+      </>
     );
   }
 
@@ -429,7 +477,7 @@ export function ContactForm({ language }: ContactFormProps) {
           <button
             type="submit"
             disabled={isSending}
-            className={`relative overflow-hidden px-5 py-2.5 rounded-lg bg-[#0062E3] hover:bg-[#0052BF] disabled:cursor-wait text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-all shadow-xs whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`relative overflow-hidden px-6 py-3 rounded-lg bg-[#0062E3] hover:bg-[#0052BF] disabled:cursor-wait text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer ${
               isSending ? 'contact-btn-shimmer' : ''
             }`}
           >
@@ -441,49 +489,56 @@ export function ContactForm({ language }: ContactFormProps) {
             <span>{isSending ? copy.sendingLabel : copy.submitLabel}</span>
           </button>
 
-          {!isSending && (
-            <div className="flex items-start sm:items-center gap-2 text-xs sm:text-[13px] text-slate-600 leading-snug">
-              <Clock className="w-4 h-4 text-[#0062E3] shrink-0 mt-0.5 sm:mt-0" />
-              <span>{copy.waitHint}</span>
-            </div>
-          )}
+          <div className="flex items-start sm:items-center gap-2.5 rounded-lg border border-[#BFDBFE]/80 bg-[#EFF6FF] px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#05203C] leading-snug">
+            <Clock className="w-4 h-4 text-[#0062E3] shrink-0 mt-0.5 sm:mt-0" />
+            <span>{copy.waitHint}</span>
+          </div>
         </div>
+      </div>
 
-        {isSending && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="contact-panel-enter rounded-xl border border-[#BFDBFE] bg-gradient-to-r rtl:bg-gradient-to-l from-[#EFF6FF] via-white to-[#F0F9FF] p-4 sm:p-5 space-y-3 shadow-xs"
-          >
-            <div className="flex items-start gap-3">
-              <div className="relative w-10 h-10 rounded-full bg-[#0062E3]/10 text-[#0062E3] flex items-center justify-center shrink-0">
-                <Loader2 className="w-5 h-5 animate-spin" />
+      {/* Centered frosted sending overlay — impossible to miss right in front of the user */}
+      {isSending && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-live="polite"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05203C]/65 backdrop-blur-sm"
+        >
+          <div className="contact-panel-enter w-full max-w-md rounded-2xl bg-white p-7 sm:p-8 shadow-2xl border border-slate-200/80 text-center space-y-5">
+            <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-[#0062E3]/15 animate-ping"
+              />
+              <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-[#05203C] to-[#0062E3] text-white flex items-center justify-center shadow-lg">
+                <Loader2 className="w-6 h-6 animate-spin" />
               </div>
-              <div className="space-y-1 min-w-0 flex-1">
-                <p className="font-display text-sm sm:text-[15px] font-bold text-[#05203C]">
-                  {copy.sendingTitle}
-                </p>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {copy.sendingBody}
-                </p>
-              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="font-display text-xl font-extrabold text-[#05203C] tracking-[-0.02em]">
+                {copy.sendingTitle}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {copy.sendingBody}
+              </p>
             </div>
 
             {/* Aviation-themed animated glide track */}
-            <div className="relative h-6 flex items-center overflow-hidden rounded-full bg-[#E0F2FE]/80 px-2">
-              <div className="w-full h-1 rounded-full bg-[#BAE6FD]/90 overflow-hidden relative">
+            <div className="relative h-8 flex items-center overflow-hidden rounded-full bg-[#EFF6FF] border border-[#BFDBFE]/70 px-3">
+              <div className="w-full h-1.5 rounded-full bg-[#DBEAFE] overflow-hidden relative">
                 <div className="contact-progress-bar h-full w-2/5 rounded-full bg-gradient-to-r from-[#0062E3] via-[#38BDF8] to-[#0062E3]" />
               </div>
               <span
                 aria-hidden="true"
-                className="contact-plane-glide inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0062E3] text-white shadow-sm"
+                className="contact-plane-glide inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#0062E3] text-white shadow-md"
               >
-                <Send className="w-3 h-3" strokeWidth={2.3} />
+                <Send className="w-3.5 h-3.5" strokeWidth={2.3} />
               </span>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </form>
   );
 }
