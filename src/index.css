@@ -75,10 +75,138 @@
   animation: langButtonNudge 3.2s ease-in-out infinite;
 }
 
+/* Contact form sending & confirmation animations */
+@keyframes contactPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes contactCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-10deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes contactShimmer {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes contactPlaneGlide {
+  0% {
+    left: -12%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.9);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    left: 102%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.96);
+  }
+}
+
+@keyframes contactPlaneGlideRtl {
+  0% {
+    right: -12%;
+    opacity: 0;
+    transform: translateY(-50%) scaleX(-1) scale(0.9);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    right: 102%;
+    opacity: 0;
+    transform: translateY(-50%) scaleX(-1) scale(0.96);
+  }
+}
+
+@keyframes contactProgressSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.contact-panel-enter {
+  animation: contactPanelEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-success-enter {
+  animation: contactPanelEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-check-pop {
+  animation: contactCheckPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: contactShimmer 1.5s ease-in-out infinite;
+}
+
+.contact-plane-glide {
+  position: absolute;
+  top: 50%;
+  animation: contactPlaneGlide 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+[dir='rtl'] .contact-plane-glide {
+  animation-name: contactPlaneGlideRtl;
+}
+
+.contact-progress-bar {
+  animation: contactProgressSlide 1.65s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lang-invite-ring,
   .lang-invite-globe,
-  .lang-invite-button {
+  .lang-invite-button,
+  .contact-panel-enter,
+  .contact-success-enter,
+  .contact-check-pop,
+  .contact-btn-shimmer::after,
+  .contact-plane-glide,
+  .contact-progress-bar {
     animation: none;
   }
 }

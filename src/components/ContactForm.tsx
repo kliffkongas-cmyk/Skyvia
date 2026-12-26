@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Send } from 'lucide-react';
+import { CheckCircle2, Clock, Loader2, Send } from 'lucide-react';
 import { LangCode } from '../data/travelData';
 
 const DEFAULT_FORM_ENDPOINT = 'https://formsubmit.co/ajax/baghianaya@gmail.com';
@@ -24,6 +24,9 @@ const FORM_COPY: Record<
     submitLabel: string;
     sendingLabel: string;
     validationError: string;
+    waitHint: string;
+    sendingTitle: string;
+    sendingBody: string;
     successTitle: string;
     successBody: string;
     sendAnother: string;
@@ -49,6 +52,9 @@ const FORM_COPY: Record<
     submitLabel: 'Send message',
     sendingLabel: 'Sending...',
     validationError: 'Please fill in your name, a valid email address, and your message.',
+    waitHint: 'Please stay on this page until confirmation appears.',
+    sendingTitle: 'Sending your message securely...',
+    sendingBody: 'Please do not refresh or close this page until you see the confirmation that your message has been sent.',
     successTitle: 'Message sent successfully',
     successBody: 'Thanks for reaching out. We have received your message and will reply by email.',
     sendAnother: 'Send another message',
@@ -73,6 +79,9 @@ const FORM_COPY: Record<
     submitLabel: 'إرسال الرسالة',
     sendingLabel: 'جاري الإرسال...',
     validationError: 'المرجو تعبئة الاسم، إيميل صحيح، والرسالة.',
+    waitHint: 'المرجو البقاء فهاد الصفحة حتى يبان تأكيد الإرسال.',
+    sendingTitle: 'جاري إرسال رسالتك بأمان...',
+    sendingBody: 'عافاك ما تحدّثش وما تسدّش الصفحة — تسنّى شوية حتى يبان ليك تأكيد أن الرسالة مشات.',
     successTitle: 'وصلاتنا رسالتك بنجاح',
     successBody: 'شكراً على تواصلك معنا. غادي نجاوبوك فالبريد الإلكتروني ديالك فأقرب وقت.',
     sendAnother: 'إرسال رسالة أخرى',
@@ -97,6 +106,9 @@ const FORM_COPY: Record<
     submitLabel: 'Envoyer le message',
     sendingLabel: 'Envoi...',
     validationError: 'Veuillez renseigner votre nom, un e-mail valide et votre message.',
+    waitHint: 'Veuillez rester sur cette page jusqu’à la confirmation.',
+    sendingTitle: 'Envoi de votre message en cours...',
+    sendingBody: 'Ne rafraîchissez pas et ne fermez pas cette page avant de voir la confirmation d’envoi.',
     successTitle: 'Message envoyé',
     successBody: 'Merci pour votre message. Nous vous répondrons par e-mail rapidement.',
     sendAnother: 'Envoyer un autre message',
@@ -121,6 +133,9 @@ const FORM_COPY: Record<
     submitLabel: 'Enviar mensaje',
     sendingLabel: 'Enviando...',
     validationError: 'Introduce tu nombre, un correo válido y tu mensaje.',
+    waitHint: 'Permanece en esta página hasta ver la confirmación.',
+    sendingTitle: 'Enviando tu mensaje de forma segura...',
+    sendingBody: 'No actualices ni cierres esta página hasta que aparezca la confirmación de envío.',
     successTitle: 'Mensaje enviado',
     successBody: 'Gracias por escribirnos. Te responderemos por correo pronto.',
     sendAnother: 'Enviar otro mensaje',
@@ -145,6 +160,9 @@ const FORM_COPY: Record<
     submitLabel: 'Nachricht senden',
     sendingLabel: 'Wird gesendet...',
     validationError: 'Bitte Name, gültige E-Mail-Adresse und Nachricht eingeben.',
+    waitHint: 'Bitte bleib auf dieser Seite, bis die Bestätigung erscheint.',
+    sendingTitle: 'Deine Nachricht wird sicher gesendet...',
+    sendingBody: 'Bitte lade die Seite nicht neu und schließe sie nicht, bis die Versandbestätigung erscheint.',
     successTitle: 'Nachricht gesendet',
     successBody: 'Vielen Dank! Wir melden uns zeitnah per E-Mail zurück.',
     sendAnother: 'Weitere Nachricht senden',
@@ -169,6 +187,9 @@ const FORM_COPY: Record<
     submitLabel: 'Lähetä viesti',
     sendingLabel: 'Lähetetään...',
     validationError: 'Täytä nimesi, kelvollinen sähköposti ja viesti.',
+    waitHint: 'Pysy tällä sivulla, kunnes vahvistus näkyy.',
+    sendingTitle: 'Viestiäsi lähetetään turvallisesti...',
+    sendingBody: 'Älä päivitä tai sulje tätä sivua ennen kuin näet vahvistuksen viestin lähettämisestä.',
     successTitle: 'Viesti lähetetty',
     successBody: 'Kiitos yhteydenotosta! Vastaamme sinulle sähköpostitse.',
     sendAnother: 'Lähetä uusi viesti',
@@ -255,10 +276,12 @@ export function ContactForm({ language }: ContactFormProps) {
 
   if (status === 'sent') {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8 space-y-4">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-          <div className="space-y-1">
+      <div className="contact-success-enter rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50/70 p-6 sm:p-8 space-y-5 shadow-xs">
+        <div className="flex items-start gap-4">
+          <div className="contact-check-pop w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 ring-4 ring-emerald-50">
+            <CheckCircle2 className="w-6 h-6" strokeWidth={2.2} />
+          </div>
+          <div className="space-y-1.5">
             <h2 className="font-display text-xl font-bold text-[#05203C]">
               {copy.successTitle}
             </h2>
@@ -277,6 +300,8 @@ export function ContactForm({ language }: ContactFormProps) {
       </div>
     );
   }
+
+  const isSending = status === 'sending';
 
   return (
     <form
@@ -318,10 +343,11 @@ export function ContactForm({ language }: ContactFormProps) {
             name="name"
             type="text"
             required
+            disabled={isSending}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={copy.namePlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#05203C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3]"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#05203C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3] disabled:bg-slate-50 disabled:text-slate-500 transition-colors"
           />
         </div>
 
@@ -337,10 +363,11 @@ export function ContactForm({ language }: ContactFormProps) {
             name="email"
             type="email"
             required
+            disabled={isSending}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={copy.emailPlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#05203C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3]"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#05203C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3] disabled:bg-slate-50 disabled:text-slate-500 transition-colors"
           />
         </div>
       </div>
@@ -355,9 +382,10 @@ export function ContactForm({ language }: ContactFormProps) {
         <select
           id="contact-subject"
           name="subject"
+          disabled={isSending}
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-[#05203C] focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3]"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-[#05203C] focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3] disabled:bg-slate-50 disabled:text-slate-500 transition-colors"
         >
           {copy.subjects.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -378,32 +406,83 @@ export function ContactForm({ language }: ContactFormProps) {
           id="contact-message"
           name="message"
           required
+          disabled={isSending}
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={copy.messagePlaceholder}
-          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#05203C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3] resize-y"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#05203C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0062E3] focus:border-[#0062E3] disabled:bg-slate-50 disabled:text-slate-500 transition-colors resize-y"
         />
       </div>
 
       {errorText && (
         <div
           role="alert"
-          className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          className="contact-panel-enter rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
           {errorText}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 pt-1">
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="px-5 py-2.5 rounded-lg bg-[#0062E3] hover:bg-[#0052BF] disabled:opacity-60 text-white text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
-        >
-          <Send className="w-4 h-4" />
-          <span>{status === 'sending' ? copy.sendingLabel : copy.submitLabel}</span>
-        </button>
+      <div className="space-y-4 pt-1">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <button
+            type="submit"
+            disabled={isSending}
+            className={`relative overflow-hidden px-5 py-2.5 rounded-lg bg-[#0062E3] hover:bg-[#0052BF] disabled:cursor-wait text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-all shadow-xs whitespace-nowrap shrink-0 cursor-pointer ${
+              isSending ? 'contact-btn-shimmer' : ''
+            }`}
+          >
+            {isSending ? (
+              <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+            ) : (
+              <Send className="w-4 h-4 shrink-0" />
+            )}
+            <span>{isSending ? copy.sendingLabel : copy.submitLabel}</span>
+          </button>
+
+          {!isSending && (
+            <div className="flex items-start sm:items-center gap-2 text-xs sm:text-[13px] text-slate-600 leading-snug">
+              <Clock className="w-4 h-4 text-[#0062E3] shrink-0 mt-0.5 sm:mt-0" />
+              <span>{copy.waitHint}</span>
+            </div>
+          )}
+        </div>
+
+        {isSending && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="contact-panel-enter rounded-xl border border-[#BFDBFE] bg-gradient-to-r rtl:bg-gradient-to-l from-[#EFF6FF] via-white to-[#F0F9FF] p-4 sm:p-5 space-y-3 shadow-xs"
+          >
+            <div className="flex items-start gap-3">
+              <div className="relative w-10 h-10 rounded-full bg-[#0062E3]/10 text-[#0062E3] flex items-center justify-center shrink-0">
+                <Loader2 className="w-5 h-5 animate-spin" />
+              </div>
+              <div className="space-y-1 min-w-0 flex-1">
+                <p className="font-display text-sm sm:text-[15px] font-bold text-[#05203C]">
+                  {copy.sendingTitle}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {copy.sendingBody}
+                </p>
+              </div>
+            </div>
+
+            {/* Aviation-themed animated glide track */}
+            <div className="relative h-6 flex items-center overflow-hidden rounded-full bg-[#E0F2FE]/80 px-2">
+              <div className="w-full h-1 rounded-full bg-[#BAE6FD]/90 overflow-hidden relative">
+                <div className="contact-progress-bar h-full w-2/5 rounded-full bg-gradient-to-r from-[#0062E3] via-[#38BDF8] to-[#0062E3]" />
+              </div>
+              <span
+                aria-hidden="true"
+                className="contact-plane-glide inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0062E3] text-white shadow-sm"
+              >
+                <Send className="w-3 h-3" strokeWidth={2.3} />
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </form>
   );
