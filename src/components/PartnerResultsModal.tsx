@@ -22,40 +22,42 @@ const PARTNER_OFFERS: Record<
   Array<{ key: PartnerKey; partner: string; detail: string; eur: number; unit?: string }>
 > = {
   flights: [
-    { key: 'aviasales', partner: 'Aviasales · Airline Direct', detail: 'Non-stop · Carry-on included', eur: 48 },
+    { key: 'aviasales', partner: 'Aviasales · Airline Direct', detail: 'Non-stop & budget carriers · Zero markup', eur: 48 },
     { key: 'kiwi', partner: 'Kiwi.com', detail: 'Multi-airline routing · Lowest fare', eur: 41 },
-    { key: 'trip_flights', partner: 'Trip.com', detail: 'Non-stop · Flexible date change', eur: 54 },
-    { key: 'omio', partner: 'Omio', detail: 'Compare flights, trains & buses', eur: 36 },
+    { key: 'airhelp', partner: 'AirHelp', detail: 'Flight delay & cancellation claims', eur: 0, unit: 'Claim' },
+    { key: 'compensair', partner: 'Compensair', detail: 'Check EU261 compensation eligibility', eur: 0, unit: 'Claim' },
   ],
   hotels: [
-    { key: 'booking', partner: 'Booking.com', detail: 'Central hotel · Free cancellation', eur: 89, unit: '/ night' },
-    { key: 'trip_hotels', partner: 'Trip.com', detail: '4-star stay · Breakfast included', eur: 96, unit: '/ night' },
-    { key: 'agoda', partner: 'Agoda', detail: 'Modern apartment · Instant confirmation', eur: 74, unit: '/ night' },
-    { key: 'expedia', partner: 'Expedia', detail: 'Bundle savings · Flexible booking', eur: 92, unit: '/ night' },
-    { key: 'hotelscom', partner: 'Hotels.com', detail: 'Rewards eligible · City center', eur: 85, unit: '/ night' },
-    { key: 'hostelworld', partner: 'Hostelworld', detail: 'Budget rooms & private stays', eur: 29, unit: '/ night' },
+    { key: 'klook', partner: 'Klook Stays', detail: 'Hotels, resorts & city-center rooms', eur: 79, unit: '/ night' },
+    { key: 'kkday', partner: 'KKday Stays', detail: 'Boutique stays & bundled hotel passes', eur: 72, unit: '/ night' },
+    { key: 'kiwitaxi', partner: 'Kiwitaxi', detail: 'Add airport transfer straight to your stay', eur: 28 },
+    { key: 'radicalstorage', partner: 'Radical Storage', detail: 'Drop luggage before check-in or late checkout', eur: 6, unit: '/ bag' },
   ],
   cars: [
-    { key: 'discovercars', partner: 'DiscoverCars', detail: 'Compact hatchback · Unlimited km', eur: 24, unit: '/ day' },
     { key: 'localrent', partner: 'Localrent.com', detail: 'Local suppliers · Low deposit', eur: 26, unit: '/ day' },
-    { key: 'economybookings', partner: 'EconomyBookings', detail: 'SUV automatic · Airport pickup', eur: 39, unit: '/ day' },
+    { key: 'getrentacar', partner: 'GetRentacar.com', detail: 'Verified owners & airport pickup', eur: 24, unit: '/ day' },
+    { key: 'qeeq', partner: 'QEEQ', detail: 'Price-drop protection · Global fleets', eur: 29, unit: '/ day' },
+    { key: 'economybookings', partner: 'EconomyBookings', detail: 'Value rates · 150+ countries', eur: 31, unit: '/ day' },
+    { key: 'autoeurope', partner: 'AutoEurope', detail: 'EU & UK rental comparison', eur: 33, unit: '/ day' },
+    { key: 'bikesbooking', partner: 'BikesBooking.com', detail: 'Scooters, motorcycles & city bikes', eur: 14, unit: '/ day' },
     { key: 'kiwitaxi', partner: 'Kiwitaxi', detail: 'Private airport transfer · Fixed price', eur: 28 },
     { key: 'welcomepickups', partner: 'Welcome Pickups', detail: 'English-speaking driver · Flight tracking', eur: 34 },
     { key: 'gettransfer', partner: 'GetTransfer.com', detail: 'Compare driver bids before booking', eur: 25 },
+    { key: 'intuitravel', partner: 'intui.travel', detail: 'Door-to-door resort & airport rides', eur: 27 },
   ],
   tours: [
-    { key: 'getyourguide', partner: 'GetYourGuide', detail: 'Half-day guided walk · Skip-the-line', eur: 32 },
-    { key: 'viator', partner: 'Viator', detail: 'Full-day excursion · Hotel pickup', eur: 58 },
-    { key: 'tiqets', partner: 'Tiqets', detail: 'Museum & landmark combo pass', eur: 26 },
-    { key: 'klook', partner: 'Klook', detail: 'Attractions, rail passes & day trips', eur: 29 },
+    { key: 'klook', partner: 'Klook', detail: 'Attractions, passes & day trips', eur: 29 },
+    { key: 'tiqets', partner: 'Tiqets', detail: 'Museum & landmark instant mobile tickets', eur: 26 },
     { key: 'gocity', partner: 'Go City', detail: 'Multi-attraction sightseeing pass', eur: 69 },
     { key: 'wegotrip', partner: 'WeGoTrip', detail: 'Self-guided audio tours & tickets', eur: 14 },
+    { key: 'kkday', partner: 'KKday', detail: 'Local experiences, dining & day tours', eur: 32 },
   ],
   esim: [
+    { key: 'gigsky', partner: 'GigSky', detail: 'Land, cruise, inflight & global coverage', eur: 15 },
     { key: 'yesim', partner: 'Yesim', detail: 'Global & regional data · Instant QR', eur: 11 },
     { key: 'saily', partner: 'Saily', detail: 'Travel data plans · Easy activation', eur: 10 },
     { key: 'airalo', partner: 'Airalo', detail: '130+ countries · Prepaid travel eSIM', eur: 12 },
-    { key: 'gigsky', partner: 'GigSky', detail: 'Cruise, inflight & global coverage', eur: 15 },
+    { key: 'drimsim', partner: 'Drimsim', detail: 'Pay-as-you-go universal SIM & eSIM', eur: 10 },
   ],
 };
 
@@ -124,8 +126,9 @@ export const PartnerResultsModal: React.FC<PartnerResultsModalProps> = ({
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="font-mono-num text-base font-bold text-[#05203C] whitespace-nowrap">
-                    {formatAmountInCurrency(offer.eur, currencyCode)}
-                    {offer.unit ? ` ${offer.unit}` : ''}
+                    {offer.eur > 0
+                      ? `${formatAmountInCurrency(offer.eur, currencyCode)}${offer.unit ? ` ${offer.unit}` : ''}`
+                      : offer.unit || ''}
                   </span>
                   <a
                     href={partnerUrl}

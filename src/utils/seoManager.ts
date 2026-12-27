@@ -3,12 +3,12 @@ import { LEGAL_PAGES, LegalPageId } from '../data/legalPagesData';
 import { SEO_SERVICE_PAGES, SeoServicePageId } from '../data/seoPagesData';
 
 const SEO_TITLES: Record<LangCode, (country: string) => string> = {
-  en: (country) => `Cheap Flights & Cheap Tickets ${country} – Compare Hotels, Cars & eSIM | Skyvia`,
-  ar: (country) => `تذاكر طيران رخيصة وحجز رحلات ${country} – فنادق، سيارات و eSIM | Skyvia`,
-  fr: (country) => `Vols Pas Chers & Billets ${country} – Hôtels, Voitures & eSIM | Skyvia`,
-  es: (country) => `Vuelos Baratos y Billetes ${country} – Hoteles, Coches y eSIM | Skyvia`,
-  de: (country) => `Günstige Flüge & Tickets ${country} – Hotels, Mietwagen & eSIM | Skyvia`,
-  fi: (country) => `Halvat lennot & lentoliput ${country} – Hotellit, autot ja eSIM | Skyvia`,
+  en: (country) => `Cheap Flights & Cheap Tickets ${country} – Compare Stays, Cars & eSIM | Flytrova`,
+  ar: (country) => `تذاكر طيران رخيصة وحجز رحلات ${country} – إقامة، سيارات و eSIM | Flytrova`,
+  fr: (country) => `Vols Pas Chers & Billets ${country} – Séjours, Voitures & eSIM | Flytrova`,
+  es: (country) => `Vuelos Baratos y Billetes ${country} – Estancias, Coches y eSIM | Flytrova`,
+  de: (country) => `Günstige Flüge & Tickets ${country} – Unterkünfte, Mietwagen & eSIM | Flytrova`,
+  fi: (country) => `Halvat lennot & lentoliput ${country} – Majoitus, autot ja eSIM | Flytrova`,
 };
 
 const SEO_DESCRIPTIONS: Record<LangCode, string> = {
@@ -21,7 +21,7 @@ const SEO_DESCRIPTIONS: Record<LangCode, string> = {
 };
 
 const SEO_KEYWORDS: Record<LangCode, string> = {
-  en: 'cheap flights, cheap tickets, cheap airline tickets, compare flights, cheap hotels, car rental, airport transfers, guided tours, travel esim, skyvia',
+  en: 'cheap flights, cheap tickets, cheap airline tickets, compare flights, cheap hotels, car rental, airport transfers, guided tours, travel esim, flytrova',
   ar: 'تذاكر طيران رخيصة, طيران رخيص, مقارنة أسعار الطيران, فنادق رخيصة, كراء السيارات, نقل المطار, جولات سياحية, شريحة eSIM للسفر',
   fr: 'vols pas chers, billets avion pas chers, hotels pas chers, location voiture, transfert aeroport, visites guidees, esim voyage',
   es: 'vuelos baratos, billetes baratos, hoteles baratos, alquiler de coches, traslados aeropuerto, tours guiados, esim viaje',
@@ -124,7 +124,7 @@ export function updateSeoForRoute(params: {
     '@graph': [
       {
         '@type': 'Organization',
-        name: 'Skyvia',
+        name: 'Flytrova',
         url: origin,
         logo: {
           '@type': 'ImageObject',
@@ -135,7 +135,7 @@ export function updateSeoForRoute(params: {
       },
       {
         '@type': 'WebSite',
-        name: 'Skyvia',
+        name: 'Flytrova',
         url: canonicalUrl,
         inLanguage: languageId,
         potentialAction: {
@@ -150,7 +150,7 @@ export function updateSeoForRoute(params: {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Skyvia',
+            name: 'Flytrova',
             item: origin,
           },
           {
@@ -234,7 +234,7 @@ export function updateSeoForLegalPage(params: {
     '@graph': [
       {
         '@type': 'Organization',
-        name: 'Skyvia',
+        name: 'Flytrova',
         url: origin,
         logo: {
           '@type': 'ImageObject',
@@ -251,7 +251,7 @@ export function updateSeoForLegalPage(params: {
         inLanguage: languageId,
         isPartOf: {
           '@type': 'WebSite',
-          name: 'Skyvia',
+          name: 'Flytrova',
           url: origin,
         },
       },
@@ -261,7 +261,7 @@ export function updateSeoForLegalPage(params: {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Skyvia',
+            name: 'Flytrova',
             item: origin,
           },
           {
@@ -334,7 +334,7 @@ export function updateSeoForServicePage(params: {
     '@graph': [
       {
         '@type': 'Organization',
-        name: 'Skyvia',
+        name: 'Flytrova',
         url: origin,
         logo: {
           '@type': 'ImageObject',
@@ -353,7 +353,7 @@ export function updateSeoForServicePage(params: {
         areaServed: 'Worldwide',
         provider: {
           '@type': 'Organization',
-          name: 'Skyvia',
+          name: 'Flytrova',
           url: origin,
         },
         offers: {
@@ -369,7 +369,7 @@ export function updateSeoForServicePage(params: {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Skyvia',
+            name: 'Flytrova',
             item: origin,
           },
           {

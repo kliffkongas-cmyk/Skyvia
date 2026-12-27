@@ -22,7 +22,7 @@ import {
   getWorldCountry,
   getWorldLanguage,
 } from './data/regionalData';
-import { SkyviaLogo } from './components/SkyviaLogo';
+import { FlytrovaLogo } from './components/FlytrovaLogo';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { RegionalSettingsModal } from './components/RegionalSettingsModal';
 import { SearchDesk, SearchPayload } from './components/SearchDesk';
@@ -363,7 +363,7 @@ export default function App() {
               }}
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded-lg"
             >
-              <SkyviaLogo inverted />
+              <FlytrovaLogo inverted />
             </a>
 
             <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
@@ -746,7 +746,7 @@ export default function App() {
                 </span>
                 <span className="font-mono-num text-[#93C5FD]">/{countryProfile.code}</span>
               </button>
-              <SkyviaLogo inverted size="sm" />
+              <FlytrovaLogo inverted size="sm" />
             </div>
 
             {/* Crawlable SEO Service Links */}
@@ -852,7 +852,7 @@ export default function App() {
                 {LEGAL_PAGES['affiliate-disclosure'].navLabel[language]}
               </a>
             </p>
-            <p>© Skyvia 2026</p>
+            <p>© Flytrova 2026</p>
           </div>
         </div>
       </footer>

@@ -196,9 +196,9 @@ export const BLOG_GUIDES: BlogGuide[] = [
       ],
     },
     partners: [
-      { label: 'Booking.com', url: 'https://www.booking.com/searchresults.html?ss=Marrakech', note: 'Riads & hotels' },
-      { label: 'DiscoverCars', url: 'https://www.discovercars.com/search?location=Marrakech', note: 'Car rental' },
-      { label: 'GetYourGuide', url: 'https://www.getyourguide.com/s/?q=Marrakech', note: 'Atlas & desert tours' },
+      { label: 'Klook', url: 'https://www.klook.com/search/?query=Marrakech', note: 'Stays & desert tours' },
+      { label: 'Localrent.com', url: 'https://localrent.com/?city=Marrakech', note: 'Car rental' },
+      { label: 'GetRentacar.com', url: 'https://getrentacar.com/?city=Marrakech', note: 'Atlas road trips' },
     ],
   },
   {
@@ -281,7 +281,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     },
     partners: [
       { label: 'Kiwitaxi', url: 'https://kiwitaxi.com/', note: 'IST / SAW transfers' },
-      { label: 'Viator', url: 'https://www.viator.com/searchResults/all?text=Istanbul', note: 'Bosphorus cruises' },
+      { label: 'WeGoTrip', url: 'https://wegotrip.com/', note: 'Audio tours & guides' },
       { label: 'Tiqets', url: 'https://www.tiqets.com/en/search/?q=Istanbul', note: 'Skip-the-line passes' },
     ],
   },

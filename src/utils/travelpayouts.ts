@@ -13,20 +13,27 @@ export type PartnerKey =
   | 'hostelworld'
   | 'discovercars'
   | 'localrent'
+  | 'getrentacar'
+  | 'qeeq'
+  | 'autoeurope'
+  | 'bikesbooking'
   | 'economybookings'
   | 'kiwitaxi'
   | 'welcomepickups'
   | 'gettransfer'
+  | 'intuitravel'
   | 'getyourguide'
   | 'viator'
   | 'tiqets'
   | 'klook'
+  | 'kkday'
   | 'gocity'
   | 'wegotrip'
   | 'yesim'
   | 'saily'
   | 'airalo'
   | 'gigsky'
+  | 'drimsim'
   | 'airhelp'
   | 'compensair'
   | 'visitorscoverage'
@@ -229,6 +236,23 @@ export function buildPartnerSearchUrl(
       url = appendParam(url, 'city', city);
       return withTravelpayoutsMarker(url);
     }
+    case 'getrentacar': {
+      let url = 'https://getrentacar.com/';
+      url = appendParam(url, 'city', city);
+      return withTravelpayoutsMarker(url);
+    }
+    case 'qeeq': {
+      let url = 'https://www.qeeq.com/';
+      return withTravelpayoutsMarker(url);
+    }
+    case 'autoeurope': {
+      let url = 'https://www.autoeurope.eu/';
+      return withTravelpayoutsMarker(url);
+    }
+    case 'bikesbooking': {
+      let url = 'https://bikesbooking.com/';
+      return withTravelpayoutsMarker(url);
+    }
     case 'economybookings': {
       const override = envValue('VITE_TP_ECONOMYBOOKINGS_URL');
       if (override) return withTravelpayoutsMarker(override);
@@ -245,6 +269,8 @@ export function buildPartnerSearchUrl(
       return withTravelpayoutsMarker('https://www.welcomepickups.com/');
     case 'gettransfer':
       return withTravelpayoutsMarker('https://gettransfer.com/');
+    case 'intuitravel':
+      return withTravelpayoutsMarker('https://intui.travel/');
     case 'getyourguide': {
       const override = envValue('VITE_TP_GETYOURGUIDE_URL');
       if (override) return withTravelpayoutsMarker(override);
@@ -271,6 +297,11 @@ export function buildPartnerSearchUrl(
       url = appendParam(url, 'query', city);
       return withTravelpayoutsMarker(url);
     }
+    case 'kkday': {
+      let url = 'https://www.kkday.com/en/product/productlist/';
+      url = appendParam(url, 'keyword', city);
+      return withTravelpayoutsMarker(url);
+    }
     case 'gocity':
       return withTravelpayoutsMarker('https://gocity.com/');
     case 'wegotrip':
@@ -286,6 +317,8 @@ export function buildPartnerSearchUrl(
     }
     case 'gigsky':
       return withTravelpayoutsMarker('https://www.gigsky.com/');
+    case 'drimsim':
+      return withTravelpayoutsMarker('https://drimsim.com/');
     case 'airhelp':
       return withTravelpayoutsMarker('https://www.airhelp.com/');
     case 'compensair':

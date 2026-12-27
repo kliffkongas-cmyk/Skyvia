@@ -244,7 +244,7 @@ export function ContactForm({ language }: ContactFormProps) {
           name: trimmedName,
           email: trimmedEmail,
           _replyto: trimmedEmail,
-          _subject: `[Skyvia] ${subject} — ${trimmedName}`,
+          _subject: `[Flytrova] ${subject} — ${trimmedName}`,
           topic: subject,
           message: trimmedMessage,
           _honey: botField,

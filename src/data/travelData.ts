@@ -397,7 +397,7 @@ export const UI_COPY: Record<
     guidesSub: 'Plain-language guides built to help you compare fares and book with confidence.',
     minRead: 'min read',
     footerDisclosure:
-      'Skyvia is an independent travel comparison interface. Bookings are completed directly on partner airline or agency websites.',
+      'Flytrova is an independent travel comparison interface. Bookings are completed directly on partner airline or agency websites.',
     partnerTitle: 'Sample partner offers',
     partnerNote:
       'Preview results only — connect your Travelpayouts Marker ID or White Label subdomain to display live prices and earn commissions.',
@@ -418,7 +418,7 @@ export const UI_COPY: Record<
     bannerSub:
       'Compare cheap flights, central hotels, airport car hire, guided tours, and instant travel eSIM packs before you fly.',
     bannerCta: 'Explore eSIM plans',
-    faqTitle: 'Booking travel with Skyvia',
+    faqTitle: 'Booking travel with Flytrova',
     internationalTitle: 'Our international sites',
     footerExplore: 'Explore',
     footerPartners: 'Partners',
@@ -470,7 +470,7 @@ export const UI_COPY: Record<
     guidesSub: 'نصائح واضحة باش تختار أحسن العروض وتحجز وأنت مطمئن.',
     minRead: 'دقائق للقراءة',
     footerDisclosure:
-      'Skyvia واجهة مستقلة لمقارنة عروض السفر. إتمام الحجز والدفع كيتم مباشرة عند شركة الطيران أو وكالة السفر الشريكة.',
+      'Flytrova واجهة مستقلة لمقارنة عروض السفر. إتمام الحجز والدفع كيتم مباشرة عند شركة الطيران أو وكالة السفر الشريكة.',
     partnerTitle: 'نموذج نتائج الشركاء',
     partnerNote:
       'نتائج تجريبية للمعاينة فقط — ملي تربط حساب Travelpayouts أو White Label ديالك غتطلع الأسعار الحية وتحسب لك العمولات.',
@@ -491,7 +491,7 @@ export const UI_COPY: Record<
     bannerSub:
       'قارن تذاكر الطيران، الفنادق، كراء السيارات، الجولات اليومية، وشرائح eSIM الدولية قبل ما تسافر.',
     bannerCta: 'استكشف باقات eSIM',
-    faqTitle: 'الحجز والسفر عبر Skyvia',
+    faqTitle: 'الحجز والسفر عبر Flytrova',
     internationalTitle: 'مواقعنا الدولية حسب البلد',
     footerExplore: 'استكشف',
     footerPartners: 'الشركاء',
@@ -543,7 +543,7 @@ export const UI_COPY: Record<
     guidesSub: 'Des conseils concrets pour comparer les tarifs et réserver sereinement.',
     minRead: 'min de lecture',
     footerDisclosure:
-      'Skyvia est un comparateur indépendant. Les réservations s’effectuent directement sur les sites des partenaires.',
+      'Flytrova est un comparateur indépendant. Les réservations s’effectuent directement sur les sites des partenaires.',
     partnerTitle: 'Exemples d’offres partenaires',
     partnerNote:
       'Aperçu visuel uniquement — connectez votre identifiant Travelpayouts pour afficher les tarifs en direct.',
@@ -564,7 +564,7 @@ export const UI_COPY: Record<
     bannerSub:
       'Comparez vols, hôtels, locations de voiture, visites guidées et eSIM internationales avant votre départ.',
     bannerCta: 'Voir les eSIM',
-    faqTitle: 'Réserver avec Skyvia',
+    faqTitle: 'Réserver avec Flytrova',
     internationalTitle: 'Nos sites internationaux',
     footerExplore: 'Explorer',
     footerPartners: 'Partenaires',
@@ -616,7 +616,7 @@ export const UI_COPY: Record<
     guidesSub: 'Artículos claros para comparar tarifas y reservar con confianza.',
     minRead: 'min de lectura',
     footerDisclosure:
-      'Skyvia es un comparador independiente. Las reservas se finalizan directamente en la web del proveedor.',
+      'Flytrova es un comparador independiente. Las reservas se finalizan directamente en la web del proveedor.',
     partnerTitle: 'Ejemplos de ofertas',
     partnerNote:
       'Vista previa — conecta tu cuenta de Travelpayouts para mostrar precios en vivo y ganar comisiones.',
@@ -637,7 +637,7 @@ export const UI_COPY: Record<
     bannerSub:
       'Compara vuelos, hoteles, alquiler de coches, tours guiados y eSIM internacionales antes de salir.',
     bannerCta: 'Ver planes eSIM',
-    faqTitle: 'Reservar con Skyvia',
+    faqTitle: 'Reservar con Flytrova',
     internationalTitle: 'Nuestros sitios internacionales',
     footerExplore: 'Explorar',
     footerPartners: 'Socios',
@@ -689,7 +689,7 @@ export const UI_COPY: Record<
     guidesSub: 'Klare Artikel, um Preise fair zu vergleichen und sicher zu buchen.',
     minRead: 'Min. Lesezeit',
     footerDisclosure:
-      'Skyvia ist ein unabhängiges Vergleichsportal. Buchungen erfolgen direkt beim jeweiligen Partner.',
+      'Flytrova ist ein unabhängiges Vergleichsportal. Buchungen erfolgen direkt beim jeweiligen Partner.',
     partnerTitle: 'Beispielangebote',
     partnerNote:
       'Nur Vorschau — verbinde deine Travelpayouts Marker-ID für Live-Preise und Provisionen.',
@@ -710,7 +710,7 @@ export const UI_COPY: Record<
     bannerSub:
       'Vergleiche günstige Flüge, Hotels, Mietwagen, Touren und Reise-eSIMs noch vor dem Abflug.',
     bannerCta: 'eSIM entdecken',
-    faqTitle: 'Reisen buchen mit Skyvia',
+    faqTitle: 'Reisen buchen mit Flytrova',
     internationalTitle: 'Unsere internationalen Seiten',
     footerExplore: 'Entdecken',
     footerPartners: 'Partner',
@@ -762,7 +762,7 @@ export const UI_COPY: Record<
     guidesSub: 'Selkeitä vinkkejä lentojen vertailuun ja turvalliseen varaamiseen.',
     minRead: 'min lukuaika',
     footerDisclosure:
-      'Skyvia on riippumaton matkavertailupalvelu. Varaukset tehdään suoraan kumppanin sivustolla.',
+      'Flytrova on riippumaton matkavertailupalvelu. Varaukset tehdään suoraan kumppanin sivustolla.',
     partnerTitle: 'Esimerkkitarjoukset',
     partnerNote:
       'Esikatselu — lisää Travelpayouts-tunnuksesi nähdäksesi reaaliaikaiset hinnat.',
@@ -783,7 +783,7 @@ export const UI_COPY: Record<
     bannerSub:
       'Vertaile lennot, hotellit, vuokra-autot, opastetut retket ja eSIM-datapaketit ennen lähtöä.',
     bannerCta: 'Katso eSIM-paketit',
-    faqTitle: 'Matkojen varaaminen Skyvialla',
+    faqTitle: 'Matkojen varaaminen Flytrovalla',
     internationalTitle: 'Kansainväliset sivustomme',
     footerExplore: 'Tutki',
     footerPartners: 'Kumppanit',
@@ -802,7 +802,7 @@ export const SERVICES_OVERVIEW: Array<{
   {
     num: '01',
     id: 'flights',
-    partners: 'Aviasales · White Label',
+    partners: 'Aviasales · Kiwi.com · AirHelp',
     title: {
       en: 'Global flights & flexible calendars',
       ar: 'رحلات الطيران العالمية ومقارنة الأيام المرنة',
@@ -823,7 +823,7 @@ export const SERVICES_OVERVIEW: Array<{
   {
     num: '02',
     id: 'hotels',
-    partners: 'Booking.com · Trip.com · Agoda',
+    partners: 'Klook Stays · KKday · Radical Storage',
     title: {
       en: 'Hotels, riads & short-stay apartments',
       ar: 'الفنادق، الرياضات والشقق المفروشة',
@@ -844,7 +844,7 @@ export const SERVICES_OVERVIEW: Array<{
   {
     num: '03',
     id: 'cars',
-    partners: 'DiscoverCars · EconomyBookings',
+    partners: 'Localrent · GetRentacar · QEEQ · EconomyBookings',
     title: {
       en: 'Airport & city car rentals',
       ar: 'كراء السيارات من المطارات والمدن',
@@ -865,7 +865,7 @@ export const SERVICES_OVERVIEW: Array<{
   {
     num: '04',
     id: 'tours',
-    partners: 'GetYourGuide · Viator',
+    partners: 'Klook · Tiqets · Go City · WeGoTrip',
     title: {
       en: 'Day trips, museum passes & local tours',
       ar: 'الجولات اليومية، تذاكر المتاحف والأنشطة',
@@ -886,7 +886,7 @@ export const SERVICES_OVERVIEW: Array<{
   {
     num: '05',
     id: 'esim',
-    partners: 'Airalo',
+    partners: 'GigSky · Yesim · Saily · Airalo',
     title: {
       en: 'Instant travel eSIM data packs',
       ar: 'شرائح الإنترنت الدولية eSIM فورية',
@@ -916,20 +916,20 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'how-it-works',
     q: {
-      en: 'How does Skyvia work?',
-      ar: 'كيفاش كيخدم موقع Skyvia؟',
-      fr: 'Comment fonctionne Skyvia ?',
-      es: '¿Cómo funciona Skyvia?',
-      de: 'Wie funktioniert Skyvia?',
-      fi: 'Miten Skyvia toimii?',
+      en: 'How does Flytrova work?',
+      ar: 'كيفاش كيخدم موقع Flytrova؟',
+      fr: 'Comment fonctionne Flytrova ?',
+      es: '¿Cómo funciona Flytrova?',
+      de: 'Wie funktioniert Flytrova?',
+      fi: 'Miten Flytrova toimii?',
     },
     a: {
-      en: 'Skyvia compares options from airlines, hotels, car rental agencies, tours, and eSIM providers in one view, then sends you directly to the partner site to complete booking.',
-      ar: 'Skyvia كيقارن العروض من شركات الطيران، الفنادق، كراء السيارات، الجولات، وشرائح eSIM فبلاصة وحدة، ومن بعد كيوجهك مباشرة لموقع الشريك باش تكمل الحجز.',
-      fr: 'Skyvia compare les offres des compagnies aériennes, hôtels, loueurs, excursions et eSIM puis vous redirige directement vers le partenaire.',
-      es: 'Skyvia compara aerolíneas, hoteles, alquiler de coches, tours y eSIM y te dirige directamente al proveedor para finalizar la reserva.',
-      de: 'Skyvia vergleicht Airlines, Hotels, Mietwagen, Touren und eSIMs und leitet dich direkt zur Buchung an den Anbieter weiter.',
-      fi: 'Skyvia vertailee lentoyhtiöt, hotellit, autonvuokraukset, retket ja eSIM-liittymät ja ohjaa sinut suoraan kumppanin sivustolle varaamaan.',
+      en: 'Flytrova compares options from airlines, hotels, car rental agencies, tours, and eSIM providers in one view, then sends you directly to the partner site to complete booking.',
+      ar: 'Flytrova كيقارن العروض من شركات الطيران، الفنادق، كراء السيارات، الجولات، وشرائح eSIM فبلاصة وحدة، ومن بعد كيوجهك مباشرة لموقع الشريك باش تكمل الحجز.',
+      fr: 'Flytrova compare les offres des compagnies aériennes, hôtels, loueurs, excursions et eSIM puis vous redirige directement vers le partenaire.',
+      es: 'Flytrova compara aerolíneas, hoteles, alquiler de coches, tours y eSIM y te dirige directamente al proveedor para finalizar la reserva.',
+      de: 'Flytrova vergleicht Airlines, Hotels, Mietwagen, Touren und eSIMs und leitet dich direkt zur Buchung an den Anbieter weiter.',
+      fi: 'Flytrova vertailee lentoyhtiöt, hotellit, autonvuokraukset, retket ja eSIM-liittymät ja ohjaa sinut suoraan kumppanin sivustolle varaamaan.',
     },
   },
   {
@@ -954,20 +954,20 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'book-hotels',
     q: {
-      en: 'Does Skyvia compare hotels and riads too?',
-      ar: 'واش Skyvia كيقارن حتى الفنادق والرياضات؟',
-      fr: 'Skyvia compare-t-il aussi les hôtels ?',
-      es: '¿Skyvia también compara hoteles?',
-      de: 'Vergleicht Skyvia auch Hotels?',
-      fi: 'Vertaileeko Skyvia myös hotelleja?',
+      en: 'Does Flytrova compare hotels and riads too?',
+      ar: 'واش Flytrova كيقارن حتى الفنادق والرياضات؟',
+      fr: 'Flytrova compare-t-il aussi les hôtels ?',
+      es: '¿Flytrova también compara hoteles?',
+      de: 'Vergleicht Flytrova auch Hotels?',
+      fi: 'Vertaileeko Flytrova myös hotelleja?',
     },
     a: {
-      en: 'Yes. Switch to the Hotels tab to compare stays, apartments, and riads across partners such as Booking.com, Trip.com, and Agoda.',
-      ar: 'نعم. بدل لتبويب الفنادق باش تقارن الفنادق، الرياضات، والشقق عند شركاء بحال Booking.com وTrip.com وAgoda.',
-      fr: 'Oui. Passez à l’onglet Hôtels pour comparer séjours et appartements via Booking.com, Trip.com et Agoda.',
-      es: 'Sí. Cambia a la pestaña Hoteles para comparar alojamientos en Booking.com, Trip.com y Agoda.',
-      de: 'Ja. Im Tab Hotels vergleichst du Unterkünfte über Booking.com, Trip.com und Agoda.',
-      fi: 'Kyllä. Vaihda Hotellit-välilehdelle vertaillaksesi majoituksia Booking.comin, Trip.comin ja Agodan kautta.',
+      en: 'Yes. Switch to the Hotels tab to compare stays, apartments, and riads across partners such as Klook Stays, KKday, and city-pass bundles.',
+      ar: 'نعم. بدل لتبويب الفنادق باش تقارن الفنادق، الرياضات، والشقق عند شركاء بحال Klook وKKday وبطاقات المدن.',
+      fr: 'Oui. Passez à l’onglet Hôtels pour comparer séjours et appartements via Klook, KKday et offres combinées.',
+      es: 'Sí. Cambia a la pestaña Hoteles para comparar alojamientos en Klook, KKday y paquetes urbanos.',
+      de: 'Ja. Im Tab Hotels vergleichst du Unterkünfte über Klook, KKday und Kombi-Angeboten.',
+      fi: 'Kyllä. Vaihda Hotellit-välilehdelle vertaillaksesi majoituksia Klookin ja KKdayn kautta.',
     },
   },
   {
@@ -981,31 +981,31 @@ export const FAQ_ITEMS: FaqItem[] = [
       fi: 'Entä autonvuokraus lentokentältä?',
     },
     a: {
-      en: 'Use the Cars tab to compare daily rates, fuel policies, and mileage limits across DiscoverCars and EconomyBookings.',
-      ar: 'استعمل تبويب السيارات باش تقارن الثمن اليومي وشروط الوقود والمسافة عند DiscoverCars وEconomyBookings.',
-      fr: 'Utilisez l’onglet Voitures pour comparer les tarifs journaliers et conditions carburant via DiscoverCars et EconomyBookings.',
-      es: 'Usa la pestaña Coches para comparar tarifas, combustible y kilometraje con DiscoverCars y EconomyBookings.',
-      de: 'Nutze den Tab Mietwagen für Tagespreise und Tankregeln bei DiscoverCars und EconomyBookings.',
-      fi: 'Käytä Autot-välilehteä vertaillaksesi päivähintoja ja polttoaine-ehtoja DiscoverCarsin ja EconomyBookingsin kautta.',
+      en: 'Use the Cars tab to compare daily rates, fuel policies, and mileage limits across Localrent.com, GetRentacar.com, QEEQ, and EconomyBookings.',
+      ar: 'استعمل تبويب السيارات باش تقارن الثمن اليومي وشروط الوقود والمسافة عند Localrent وGetRentacar وQEEQ وEconomyBookings.',
+      fr: 'Utilisez l’onglet Voitures pour comparer les tarifs journaliers et conditions carburant via Localrent, GetRentacar, QEEQ et EconomyBookings.',
+      es: 'Usa la pestaña Coches para comparar tarifas, combustible y kilometraje con Localrent, GetRentacar, QEEQ y EconomyBookings.',
+      de: 'Nutze den Tab Mietwagen für Tagespreise und Tankregeln bei Localrent, GetRentacar, QEEQ und EconomyBookings.',
+      fi: 'Käytä Autot-välilehteä vertaillaksesi päivähintoja ja polttoaine-ehtoja Localrentin, GetRentacarin, QEEQin ja EconomyBookingsin kautta.',
     },
   },
   {
     id: 'direct-booking',
     q: {
-      en: 'Do I pay directly on Skyvia?',
-      ar: 'واش كنخلّص مباشرة فموقع Skyvia؟',
-      fr: 'Est-ce que je paie sur Skyvia ?',
-      es: '¿Pago directamente en Skyvia?',
-      de: 'Zahle ich direkt bei Skyvia?',
-      fi: 'Maksanko suoraan Skyviassa?',
+      en: 'Do I pay directly on Flytrova?',
+      ar: 'واش كنخلّص مباشرة فموقع Flytrova؟',
+      fr: 'Est-ce que je paie sur Flytrova ?',
+      es: '¿Pago directamente en Flytrova?',
+      de: 'Zahle ich direkt bei Flytrova?',
+      fi: 'Maksanko suoraan Flytrovassa?',
     },
     a: {
-      en: 'No. Skyvia never adds booking markups. Payment, tickets, and customer support are always handled directly by the airline or travel partner you choose.',
-      ar: 'لا. Skyvia ما كيزيد حتى رسوم إضافية. الأداء والتذاكر وخدمة الزبناء كيتدارو مباشرة عند شركة الطيران أو وكالة السفر اللي ختاريتي.',
+      en: 'No. Flytrova never adds booking markups. Payment, tickets, and customer support are always handled directly by the airline or travel partner you choose.',
+      ar: 'لا. Flytrova ما كيزيد حتى رسوم إضافية. الأداء والتذاكر وخدمة الزبناء كيتدارو مباشرة عند شركة الطيران أو وكالة السفر اللي ختاريتي.',
       fr: 'Non. Aucun frais supplémentaire : le paiement et les billets sont gérés directement par le partenaire choisi.',
-      es: 'No. Skyvia no cobra comisiones extra: el pago y la gestión siempre se hacen con la aerolínea o agencia.',
-      de: 'Nein. Skyvia erhebt keine Aufschläge. Zahlung und Tickets erfolgen direkt beim gewählten Anbieter.',
-      fi: 'Et. Skyvia ei lisää varausmaksuja — maksu ja liput hoidetaan suoraan valitsemasi kumppanin sivustolla.',
+      es: 'No. Flytrova no cobra comisiones extra: el pago y la gestión siempre se hacen con la aerolínea o agencia.',
+      de: 'Nein. Flytrova erhebt keine Aufschläge. Zahlung und Tickets erfolgen direkt beim gewählten Anbieter.',
+      fi: 'Et. Flytrova ei lisää varausmaksuja — maksu ja liput hoidetaan suoraan valitsemasi kumppanin sivustolla.',
     },
   },
   {

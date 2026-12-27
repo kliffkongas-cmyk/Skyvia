@@ -1,7 +1,7 @@
 {
-  "name": "Skyvia — Flights, Hotels, Cars & Travel Essentials",
-  "short_name": "Skyvia",
-  "description": "Compare cheap flights, hotels, car rentals, tours, airport transfers, and travel eSIM plans across global partners.",
+  "name": "Flytrova — Flights, Stays, Cars & Travel Essentials",
+  "short_name": "Flytrova",
+  "description": "Compare cheap flights, stays, car rentals, airport transfers, tours, and travel eSIM plans across global partners.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#05203C",
