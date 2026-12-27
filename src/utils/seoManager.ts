@@ -1,22 +1,32 @@
 import { FAQ_ITEMS, LangCode } from '../data/travelData';
 import { LEGAL_PAGES, LegalPageId } from '../data/legalPagesData';
+import { SEO_SERVICE_PAGES, SeoServicePageId } from '../data/seoPagesData';
 
 const SEO_TITLES: Record<LangCode, (country: string) => string> = {
-  en: (country) => `Skyvia ${country} – Compare Flights, Hotels, Cars & eSIM`,
-  ar: (country) => `Skyvia ${country} – قارن تذاكر الطيران، الفنادق، السيارات و eSIM`,
-  fr: (country) => `Skyvia ${country} – Comparez vols, hôtels, voitures & eSIM`,
-  es: (country) => `Skyvia ${country} – Compara vuelos, hoteles, coches y eSIM`,
-  de: (country) => `Skyvia ${country} – Flüge, Hotels, Mietwagen & eSIM`,
-  fi: (country) => `Skyvia ${country} – Vertaile lennot, hotellit, autot ja eSIM`,
+  en: (country) => `Cheap Flights & Cheap Tickets ${country} – Compare Hotels, Cars & eSIM | Skyvia`,
+  ar: (country) => `تذاكر طيران رخيصة وحجز رحلات ${country} – فنادق، سيارات و eSIM | Skyvia`,
+  fr: (country) => `Vols Pas Chers & Billets ${country} – Hôtels, Voitures & eSIM | Skyvia`,
+  es: (country) => `Vuelos Baratos y Billetes ${country} – Hoteles, Coches y eSIM | Skyvia`,
+  de: (country) => `Günstige Flüge & Tickets ${country} – Hotels, Mietwagen & eSIM | Skyvia`,
+  fi: (country) => `Halvat lennot & lentoliput ${country} – Hotellit, autot ja eSIM | Skyvia`,
 };
 
 const SEO_DESCRIPTIONS: Record<LangCode, string> = {
-  en: 'Compare cheap flights, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners in one fast search.',
-  ar: 'قارن أرخص تذاكر الطيران، الفنادق، كراء السيارات، نقل المطار، الجولات السياحية، وباقات eSIM للسفر عبر شركاء عالميين في مكان واحد.',
-  fr: 'Comparez vols pas chers, hôtels, locations de voiture, transferts aéroport, visites guidées et eSIM de voyage sur un seul portail rapide.',
-  es: 'Compara vuelos baratos, hoteles, alquiler de coches, traslados al aeropuerto, excursiones y planes eSIM de viaje en un solo buscador.',
-  de: 'Vergleiche günstige Flüge, Hotels, Mietwagen, Flughafentransfers, Touren und Reise-eSIMs bei globalen Partnern an einem Ort.',
-  fi: 'Vertaile halpoja lentoja, hotelleja, vuokra-autoja, lentokenttäkuljetuksia, retkiä ja matka-eSIM-liittymiä helposti yhdessä haussa.',
+  en: 'Compare cheap flights, cheap airline tickets, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners with zero extra fees.',
+  ar: 'قارن أرخص تذاكر الطيران، رحلات جوية رخيصة، الفنادق، كراء السيارات، نقل المطار، الجولات السياحية، وباقات eSIM للسفر عبر شركاء عالميين بدون رسوم إضافية.',
+  fr: 'Comparez vols pas chers, billets d’avion, hôtels, locations de voiture, transferts aéroport, visites guidées et eSIM de voyage sur un seul comparateur gratuit.',
+  es: 'Compara vuelos baratos, billetes de avión económicos, hoteles, alquiler de coches, traslados, tours y planes eSIM de viaje sin comisiones extra.',
+  de: 'Vergleiche günstige Flüge, billige Flugtickets, Hotels, Mietwagen, Flughafentransfers, Touren und Reise-eSIMs bei globalen Partnern kostenlos.',
+  fi: 'Vertaile halvat lennot, halvat lentoliput, hotellit, vuokra-autot, lentokenttäkuljetukset, retket ja matka-eSIM-liittymät yhdessä haussa.',
+};
+
+const SEO_KEYWORDS: Record<LangCode, string> = {
+  en: 'cheap flights, cheap tickets, cheap airline tickets, compare flights, cheap hotels, car rental, airport transfers, guided tours, travel esim, skyvia',
+  ar: 'تذاكر طيران رخيصة, طيران رخيص, مقارنة أسعار الطيران, فنادق رخيصة, كراء السيارات, نقل المطار, جولات سياحية, شريحة eSIM للسفر',
+  fr: 'vols pas chers, billets avion pas chers, hotels pas chers, location voiture, transfert aeroport, visites guidees, esim voyage',
+  es: 'vuelos baratos, billetes baratos, hoteles baratos, alquiler de coches, traslados aeropuerto, tours guiados, esim viaje',
+  de: 'günstige flüge, billige flugtickets, günstige hotels, mietwagen, flughafentransfer, touren, reise esim',
+  fi: 'halvat lennot, halvat lentoliput, edulliset hotellit, autonvuokraus, lentokenttäkuljetus, retket, matka esim',
 };
 
 const HREFLANG_ROUTES: Array<{ hreflang: string; path: string }> = [
@@ -73,6 +83,7 @@ export function updateSeoForRoute(params: {
   document.title = title;
 
   upsertMeta('meta[name="description"]', { name: 'description', content: description });
+  upsertMeta('meta[name="keywords"]', { name: 'keywords', content: SEO_KEYWORDS[language] });
   upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
   upsertMeta('meta[property="og:description"]', {
     property: 'og:description',
@@ -260,6 +271,125 @@ export function updateSeoForLegalPage(params: {
             item: canonicalUrl,
           },
         ],
+      },
+    ],
+  };
+
+  let ldScript = document.head.querySelector(
+    'script[data-seo-dynamic="true"]'
+  ) as HTMLScriptElement | null;
+  if (!ldScript) {
+    ldScript = document.createElement('script');
+    ldScript.type = 'application/ld+json';
+    ldScript.dataset.seoDynamic = 'true';
+    document.head.appendChild(ldScript);
+  }
+  ldScript.textContent = JSON.stringify(schemaData);
+}
+
+export function updateSeoForServicePage(params: {
+  pageId: SeoServicePageId;
+  language: LangCode;
+  languageId: string;
+}) {
+  const { pageId, language, languageId } = params;
+  const page = SEO_SERVICE_PAGES[pageId];
+  const origin = window.location.origin;
+  const canonicalUrl = `${origin}/${pageId}`;
+  const ogImageUrl = `${origin}/og-cover.jpg`;
+  const logoUrl = `${origin}/icon-512.png`;
+  const title = page.seoTitle[language];
+  const description = page.seoDescription[language];
+
+  document.title = title;
+
+  upsertMeta('meta[name="description"]', { name: 'description', content: description });
+  upsertMeta('meta[name="keywords"]', { name: 'keywords', content: page.keywords[language] });
+  upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
+  upsertMeta('meta[property="og:description"]', {
+    property: 'og:description',
+    content: description,
+  });
+  upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
+  upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
+  upsertMeta('meta[property="og:locale"]', {
+    property: 'og:locale',
+    content: OG_LOCALE_MAP[language],
+  });
+  upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
+  upsertMeta('meta[name="twitter:description"]', {
+    name: 'twitter:description',
+    content: description,
+  });
+  upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: ogImageUrl });
+
+  upsertLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
+
+  document.head
+    .querySelectorAll('link[rel="alternate"][data-seo-hreflang="true"]')
+    .forEach((node) => node.remove());
+
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Skyvia',
+        url: origin,
+        logo: {
+          '@type': 'ImageObject',
+          url: logoUrl,
+          width: 512,
+          height: 512,
+        },
+      },
+      {
+        '@type': 'Service',
+        name: page.h1[language],
+        serviceType: page.schemaServiceType,
+        description,
+        url: canonicalUrl,
+        inLanguage: languageId,
+        areaServed: 'Worldwide',
+        provider: {
+          '@type': 'Organization',
+          name: 'Skyvia',
+          url: origin,
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'EUR',
+          description: 'Free travel comparison with no added booking fees',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Skyvia',
+            item: origin,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: page.navLabel[language],
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: page.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q[language],
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a[language],
+          },
+        })),
       },
     ],
   };

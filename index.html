@@ -3,10 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skyvia – Compare Flights, Hotels, Cars & Travel eSIM</title>
+    <title>Skyvia – Cheap Flights, Cheap Tickets, Hotels, Cars & Travel eSIM</title>
     <meta
       name="description"
-      content="Compare cheap flights, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners in one fast search."
+      content="Compare cheap flights, cheap airline tickets, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners with zero extra fees."
+    />
+    <meta
+      name="keywords"
+      content="cheap flights, cheap tickets, cheap airline tickets, flight comparison, budget flights, cheap hotels, car rental, airport transfers, guided tours, travel esim, skyvia"
     />
     <meta
       name="robots"
@@ -31,11 +35,11 @@
     <meta property="og:url" content="https://skyyvia.netlify.app/" />
     <meta
       property="og:title"
-      content="Skyvia – Compare Flights, Hotels, Cars & Travel eSIM"
+      content="Skyvia – Cheap Flights, Cheap Tickets, Hotels, Cars & Travel eSIM"
     />
     <meta
       property="og:description"
-      content="Compare cheap flights, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners."
+      content="Compare cheap flights, cheap airline tickets, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners."
     />
     <meta property="og:image" content="https://skyyvia.netlify.app/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -49,19 +53,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Skyvia – Compare Flights, Hotels, Cars & Travel eSIM"
+      content="Skyvia – Cheap Flights, Cheap Tickets, Hotels, Cars & Travel eSIM"
     />
     <meta
       name="twitter:description"
-      content="Compare cheap flights, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners."
+      content="Compare cheap flights, cheap airline tickets, hotels, car rentals, airport transfers, guided tours, and travel eSIM plans across global partners."
     />
     <meta name="twitter:image" content="https://skyyvia.netlify.app/og-cover.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Skyvia — compare flights, stays, cars, and travel eSIMs"
+      content="Skyvia — compare cheap flights, tickets, stays, cars, and travel eSIMs"
     />
 
-    <!-- Static Schema.org Structured Data (Organization, WebSite, WebApplication) -->
+    <!-- Static Schema.org Structured Data (Organization, WebSite, WebApplication, OfferCatalog) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,7 +74,7 @@
             "@type": "Organization",
             "name": "Skyvia",
             "url": "https://skyyvia.netlify.app",
-            "description": "Independent travel comparison platform for flights, hotels, car rentals, airport transfers, guided tours, and international travel eSIM plans.",
+            "description": "Independent travel comparison platform for cheap flights, airline tickets, hotels, car rentals, airport transfers, guided tours, and international travel eSIM plans.",
             "logo": {
               "@type": "ImageObject",
               "url": "https://skyyvia.netlify.app/icon-512.png",
@@ -82,12 +86,34 @@
             "@type": "WebSite",
             "name": "Skyvia",
             "url": "https://skyyvia.netlify.app",
-            "description": "Compare cheap flights, hotels, car rentals, tours, and travel eSIM plans worldwide.",
+            "description": "Compare cheap flights, cheap tickets, hotels, car rentals, tours, and travel eSIM plans worldwide.",
             "inLanguage": ["en", "ar", "fr", "es", "de", "fi"],
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "https://skyyvia.netlify.app/gb?q={search_term_string}",
+              "target": "https://skyyvia.netlify.app/cheap-flights?q={search_term_string}",
               "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Service",
+            "name": "Skyvia Travel Comparison",
+            "url": "https://skyyvia.netlify.app",
+            "areaServed": "Worldwide",
+            "provider": {
+              "@type": "Organization",
+              "name": "Skyvia"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Travel Comparison Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cheap Flights & Airline Tickets", "url": "https://skyyvia.netlify.app/cheap-flights" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cheap Hotels & Stays", "url": "https://skyyvia.netlify.app/cheap-hotels" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Rental Comparison", "url": "https://skyyvia.netlify.app/car-rental" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airport Transfers", "url": "https://skyyvia.netlify.app/airport-transfers" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tours & Attraction Tickets", "url": "https://skyyvia.netlify.app/tours-activities" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Travel eSIM Data Plans", "url": "https://skyyvia.netlify.app/travel-esim" } }
+              ]
             }
           },
           {
@@ -96,7 +122,7 @@
             "url": "https://skyyvia.netlify.app",
             "applicationCategory": "TravelApplication",
             "operatingSystem": "All",
-            "description": "Compare cheap flights, hotels, car rentals, airport transfers, tours, and travel eSIM plans across global partners.",
+            "description": "Compare cheap flights, cheap airline tickets, hotels, car rentals, airport transfers, tours, and travel eSIM plans across global partners.",
             "offers": {
               "@type": "Offer",
               "price": "0",

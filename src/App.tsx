@@ -37,7 +37,11 @@ import {
   syncUrlCountryPath,
 } from './utils/countryRouting';
 import { getDriveScriptUrl } from './utils/travelpayouts';
-import { updateSeoForLegalPage, updateSeoForRoute } from './utils/seoManager';
+import {
+  updateSeoForLegalPage,
+  updateSeoForRoute,
+  updateSeoForServicePage,
+} from './utils/seoManager';
 import { LegalPageView } from './components/LegalPageView';
 import {
   LEGAL_PAGES,
@@ -45,6 +49,14 @@ import {
   LegalPageId,
   getLegalPageFromPath,
 } from './data/legalPagesData';
+import { ServiceSeoPageView } from './components/ServiceSeoPageView';
+import {
+  SEO_SERVICE_PAGES,
+  SEO_SERVICE_PAGE_IDS,
+  SEO_SERVICE_UI_COPY,
+  SeoServicePageId,
+  getSeoServicePageFromPath,
+} from './data/seoPagesData';
 
 export default function App() {
   const initialCountryCode =
@@ -79,11 +91,15 @@ export default function App() {
   const [manualChoice, setManualChoice] = useState<boolean>(() => {
     return (
       getCountryFromPath(window.location.pathname) !== null ||
-      getLegalPageFromPath(window.location.pathname) !== null
+      getLegalPageFromPath(window.location.pathname) !== null ||
+      getSeoServicePageFromPath(window.location.pathname) !== null
     );
   });
   const [activeLegalPage, setActiveLegalPage] = useState<LegalPageId | null>(() => {
     return getLegalPageFromPath(window.location.pathname);
+  });
+  const [activeServicePage, setActiveServicePage] = useState<SeoServicePageId | null>(() => {
+    return getSeoServicePageFromPath(window.location.pathname);
   });
 
   const countryProfile = getCountryProfile(countryCode);
@@ -103,6 +119,12 @@ export default function App() {
         language,
         languageId,
       });
+    } else if (activeServicePage) {
+      updateSeoForServicePage({
+        pageId: activeServicePage,
+        language,
+        languageId,
+      });
     } else {
       updateSeoForRoute({
         language,
@@ -113,6 +135,7 @@ export default function App() {
     }
   }, [
     activeLegalPage,
+    activeServicePage,
     activeWorldLang.id,
     dir,
     language,
@@ -122,9 +145,15 @@ export default function App() {
   ]);
 
   useEffect(() => {
-    if (activeLegalPage) return;
+    if (activeServicePage) {
+      setActiveTab(SEO_SERVICE_PAGES[activeServicePage].searchTab);
+    }
+  }, [activeServicePage]);
+
+  useEffect(() => {
+    if (activeLegalPage || activeServicePage) return;
     syncUrlCountryPath(countryCode, 'replace');
-  }, [activeLegalPage, countryCode]);
+  }, [activeLegalPage, activeServicePage, countryCode]);
 
   // Inject Travelpayouts Drive script only when configured via VITE_TRAVELPAYOUTS_DRIVE_SCRIPT_URL
   useEffect(() => {
@@ -170,13 +199,25 @@ export default function App() {
     const handlePopState = () => {
       const legalMatch = getLegalPageFromPath(window.location.pathname);
       if (legalMatch) {
+        setActiveServicePage(null);
         setActiveLegalPage(legalMatch);
         setManualChoice(true);
         window.scrollTo({ top: 0, behavior: 'auto' });
         return;
       }
 
+      const serviceMatch = getSeoServicePageFromPath(window.location.pathname);
+      if (serviceMatch) {
+        setActiveLegalPage(null);
+        setActiveServicePage(serviceMatch);
+        setActiveTab(SEO_SERVICE_PAGES[serviceMatch].searchTab);
+        setManualChoice(true);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
       setActiveLegalPage(null);
+      setActiveServicePage(null);
       const pathCode = getCountryFromPath(window.location.pathname);
       if (!pathCode) return;
       const worldMatch = getWorldCountry(pathCode);
@@ -227,12 +268,13 @@ export default function App() {
     if (countryChanged && !originTouchedRef.current) {
       setOrigin(worldMatch?.defaultAirport ?? nextProfile.defaultOrigin);
     }
-    if (!activeLegalPage) {
+    if (!activeLegalPage && !activeServicePage) {
       syncUrlCountryPath(nextProfile.code, 'push');
     }
   };
 
   const openLegalPage = (pageId: LegalPageId) => {
+    setActiveServicePage(null);
     setActiveLegalPage(pageId);
     setManualChoice(true);
     try {
@@ -243,11 +285,25 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openServicePage = (pageId: SeoServicePageId) => {
+    setActiveLegalPage(null);
+    setActiveServicePage(pageId);
+    setActiveTab(SEO_SERVICE_PAGES[pageId].searchTab);
+    setManualChoice(true);
+    try {
+      window.history.pushState({ servicePage: pageId }, '', `/${pageId}`);
+    } catch {
+      // Ignore History API restrictions in sandboxed iframes
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateHome = (scrollTargetId?: string, tab?: ServiceTab) => {
-    const wasOnLegal = activeLegalPage !== null;
+    const wasSubPage = activeLegalPage !== null || activeServicePage !== null;
     if (tab) setActiveTab(tab);
     setActiveLegalPage(null);
-    syncUrlCountryPath(countryProfile.code, wasOnLegal ? 'push' : 'replace');
+    setActiveServicePage(null);
+    syncUrlCountryPath(countryProfile.code, wasSubPage ? 'push' : 'replace');
 
     const doScroll = () => {
       if (scrollTargetId) {
@@ -263,7 +319,7 @@ export default function App() {
       }
     };
 
-    if (wasOnLegal) {
+    if (wasSubPage) {
       window.setTimeout(doScroll, 60);
     } else {
       doScroll();
@@ -381,6 +437,16 @@ export default function App() {
             dir={dir}
             countryCode={countryProfile.code}
             onNavigateLegal={openLegalPage}
+            onBackHome={() => navigateHome()}
+          />
+        </main>
+      ) : activeServicePage ? (
+        <main className="flex-1 bg-white">
+          <ServiceSeoPageView
+            pageId={activeServicePage}
+            language={language}
+            countryCode={countryProfile.code}
+            onNavigateService={openServicePage}
             onBackHome={() => navigateHome()}
           />
         </main>
@@ -546,6 +612,33 @@ export default function App() {
 
         <TravelGuidesSection language={language} />
 
+        {/* Crawlable Service Hub Strip (internal SEO links to all 6 dedicated service landing pages) */}
+        <section className="max-w-6xl mx-auto px-5 sm:px-6 pb-12 space-y-5">
+          <div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#05203C]">
+              {SEO_SERVICE_UI_COPY[language].browseServices}
+            </h2>
+            <p className="text-sm text-slate-600 mt-1">
+              {SEO_SERVICE_UI_COPY[language].browseServicesSub}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {SEO_SERVICE_PAGE_IDS.map((id) => (
+              <a
+                key={id}
+                href={`/${id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openServicePage(id);
+                }}
+                className="rounded-xl border border-slate-200 hover:border-[#0062E3] bg-slate-50/70 hover:bg-[#EFF6FF] px-4 py-3.5 text-sm font-bold text-[#05203C] hover:text-[#0062E3] transition-colors"
+              >
+                {SEO_SERVICE_PAGES[id].navLabel[language]}
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Two-Column FAQ Accordion (matches Skyscanner reference layout) */}
         <section id="faq" className="max-w-6xl mx-auto px-5 sm:px-6 pb-12 space-y-6">
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#05203C]">
@@ -656,53 +749,26 @@ export default function App() {
               <SkyviaLogo inverted size="sm" />
             </div>
 
-            {/* Services Links */}
+            {/* Crawlable SEO Service Links */}
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => jumpToService('flights')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.tabFlights}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => jumpToService('hotels')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.tabHotels}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => jumpToService('cars')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.tabCars}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => jumpToService('tours')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.tabTours}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => jumpToService('esim')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {t.tabEsim}
-                </button>
-              </li>
+              {SEO_SERVICE_PAGE_IDS.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`/${id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openServicePage(id);
+                    }}
+                    className={`transition-colors ${
+                      activeServicePage === id
+                        ? 'text-white font-semibold underline underline-offset-4'
+                        : 'text-slate-200 hover:text-white'
+                    }`}
+                  >
+                    {SEO_SERVICE_PAGES[id].navLabel[language]}
+                  </a>
+                </li>
+              ))}
             </ul>
 
             {/* Policies, About, Contact & Support */}
