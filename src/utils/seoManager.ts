@@ -2,6 +2,8 @@ import { FAQ_ITEMS, LangCode } from '../data/travelData';
 import { LEGAL_PAGES, LegalPageId } from '../data/legalPagesData';
 import { SEO_SERVICE_PAGES, SeoServicePageId } from '../data/seoPagesData';
 
+const CANONICAL_SITE_ORIGIN = 'https://flytrova.com';
+
 const SEO_TITLES: Record<LangCode, (country: string) => string> = {
   en: (country) => `Cheap Flights & Cheap Tickets ${country} – Compare Stays, Cars & eSIM | Flytrova`,
   ar: (country) => `تذاكر طيران رخيصة وحجز رحلات ${country} – إقامة، سيارات و eSIM | Flytrova`,
@@ -73,7 +75,7 @@ export function updateSeoForRoute(params: {
   countryName: string;
 }) {
   const { language, languageId, countryCode, countryName } = params;
-  const origin = window.location.origin;
+  const origin = CANONICAL_SITE_ORIGIN;
   const canonicalUrl = `${origin}/${countryCode}`;
   const ogImageUrl = `${origin}/og-cover.jpg`;
   const logoUrl = `${origin}/icon-512.png`;
@@ -194,7 +196,7 @@ export function updateSeoForLegalPage(params: {
 }) {
   const { pageId, language, languageId } = params;
   const page = LEGAL_PAGES[pageId];
-  const origin = window.location.origin;
+  const origin = CANONICAL_SITE_ORIGIN;
   const canonicalUrl = `${origin}/${pageId}`;
   const ogImageUrl = `${origin}/og-cover.jpg`;
   const logoUrl = `${origin}/icon-512.png`;
@@ -294,7 +296,7 @@ export function updateSeoForServicePage(params: {
 }) {
   const { pageId, language, languageId } = params;
   const page = SEO_SERVICE_PAGES[pageId];
-  const origin = window.location.origin;
+  const origin = CANONICAL_SITE_ORIGIN;
   const canonicalUrl = `${origin}/${pageId}`;
   const ogImageUrl = `${origin}/og-cover.jpg`;
   const logoUrl = `${origin}/icon-512.png`;

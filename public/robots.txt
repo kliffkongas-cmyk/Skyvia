@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skyyvia.netlify.app/sitemap.xml
+Sitemap: https://flytrova.com/sitemap.xml
