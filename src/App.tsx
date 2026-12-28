@@ -23,6 +23,7 @@ import {
   getWorldLanguage,
 } from './data/regionalData';
 import { FlytrovaLogo } from './components/FlytrovaLogo';
+import { FlytrovaSplash } from './components/FlytrovaSplash';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { RegionalSettingsModal } from './components/RegionalSettingsModal';
 import { SearchDesk, SearchPayload } from './components/SearchDesk';
@@ -351,6 +352,7 @@ export default function App() {
 
   return (
     <div dir={dir} className="min-h-screen flex flex-col bg-white text-[#05203C]">
+      <FlytrovaSplash language={language} />
       {/* Unified Midnight Navy Header & Search Canopy */}
       <div className="bg-[#05203C] text-white">
         <header className="border-b border-white/10">

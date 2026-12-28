@@ -197,6 +197,51 @@
   animation: contactProgressSlide 1.65s ease-in-out infinite;
 }
 
+/* Flytrova opening splash screen animations */
+@keyframes flytrovaOrbit {
+  0% {
+    transform: rotate(-88deg);
+  }
+  100% {
+    transform: rotate(66deg);
+  }
+}
+
+@keyframes flytrovaEmblemIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes flytrovaProgressFill {
+  0% {
+    width: 8%;
+  }
+  55% {
+    width: 72%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.flytrova-orbit {
+  animation: flytrovaOrbit 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flytrova-emblem {
+  animation: flytrovaEmblemIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.flytrova-progress {
+  animation: flytrovaProgressFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lang-invite-ring,
   .lang-invite-globe,
@@ -206,7 +251,13 @@
   .contact-check-pop,
   .contact-btn-shimmer::after,
   .contact-plane-glide,
-  .contact-progress-bar {
+  .contact-progress-bar,
+  .flytrova-orbit,
+  .flytrova-emblem,
+  .flytrova-progress {
     animation: none;
+  }
+  .flytrova-progress {
+    width: 100%;
   }
 }
